@@ -46,7 +46,22 @@
     /* Header */
     header { background:var(--surface); border-bottom:1px solid var(--line); }
     .top { display:flex; justify-content:space-between; align-items:center; min-height:68px; gap:16px; }
-    .brand { font-family:'Fraunces',serif; font-size:30px; line-height:1; color:var(--green); text-decoration:none; display:flex; align-items:baseline; gap:10px; }
+    .brand { font-family:'Fraunces',serif; font-size:30px; line-height:1; color:var(--green); text-decoration:none; display:flex; align-items:center; gap:10px; }
+    .brand-train { flex:none; width:30px; height:30px; margin-right:-7px; transform:scaleX(-1); }
+    .brand-name { display:inline-flex; align-items:baseline; white-space:nowrap; }
+    .brand-tag {
+      position:relative; margin-left:5px; padding:3px 5px 3px 10px; border-radius:3px 5px 5px 3px;
+      background:#f8d278; color:#362915; font:700 11px/1 'DM Sans',sans-serif;
+      transform:translateY(-6px) rotate(-9deg); transform-origin:5px center;
+    }
+    .brand-tag::before {
+      content:''; position:absolute; left:4px; top:7px; width:3px; height:3px;
+      border-radius:50%; background:#76603a;
+    }
+    .brand-tag::after {
+      content:''; position:absolute; left:-6px; top:7px; width:12px; height:5px;
+      border-top:2px solid var(--green); border-radius:50%; transform:rotate(-22deg);
+    }
     .brand small { font-family:'DM Sans',sans-serif; font-size:11px; letter-spacing:.06em; color:var(--muted); }
     .header-controls { display:flex; gap:8px; align-items:center; }
     .lang { position:relative; display:flex; align-items:center; }
@@ -259,13 +274,26 @@
       h2 { font-size:22px; }
       .back-top { right:16px; bottom:16px; }
     }
+    @media (max-width:350px) {
+      .brand-train { display:none; }
+    }
   </style>
 </head>
 <body>
   <a href="#main" class="skip" data-i18n="skip">Skip to activities</a>
   <header>
     <div class="wrap top">
-      <a class="brand" href="./">Leikki<small data-i18n="brand">ESPOO · HELSINKI · VANTAA</small></a>
+      <a class="brand" href="./" aria-label="Leikki Info">
+        <svg class="brand-train" viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="currentColor" d="M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v7h10a3 3 0 0 1 3 3v6H3z"/>
+          <path fill="var(--surface)" d="M6 9h7v5H6z"/>
+          <path fill="#f8d278" d="M22 9h6v3h-1v4h-4v-4h-1z"/>
+          <circle cx="9" cy="24" r="5" fill="#f8d278" stroke="var(--surface)" stroke-width="1.5"/>
+          <circle cx="24" cy="24" r="4" fill="#f8d278" stroke="var(--surface)" stroke-width="1.5"/>
+        </svg>
+        <span class="brand-name">Leikki<span class="brand-tag">info</span></span>
+        <small data-i18n="brand">ESPOO · HELSINKI · VANTAA</small>
+      </a>
       <div class="header-controls">
         <div class="lang">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
@@ -281,7 +309,7 @@
 
   <section class="intro">
     <div class="wrap">
-      <h1 data-i18n="heading">Things to do with kids</h1>
+      <h1 data-i18n="heading">Things to do with little ones</h1>
       <p class="range" id="range" data-i18n="loading">Loading activities...</p>
       <div class="status" id="status" aria-live="polite"></div>
       <div id="warning" class="warning" hidden></div>
@@ -329,7 +357,7 @@
   <script type="module">
     const copy = {
       en: {
-        skip:'Skip to activities', brand:'ESPOO · HELSINKI · VANTAA', heading:'Things to do with kids', loading:'Loading activities...', languageLabel:'Language',
+        skip:'Skip to activities', brand:'ESPOO · HELSINKI · VANTAA', heading:'Things to do with little ones', loading:'Loading activities...', languageLabel:'Language',
         toDay:'Switch to day mode', toDark:'Switch to dark mode', today:'Today', nextWeek:'Next week', days:'Days',
         filters:'Filters', reset:'Clear',
         age:"Child's age", anyAge:'Any age', ageUnder1:'Under 1 year', ageYear:'{n} year', ageYears:'{n} years', age10Plus:'10–15 years',
@@ -363,7 +391,7 @@
         collected:'Included in automatic event collection', directoryOnly:'Browse its calendar; not collected automatically', mllNote:'Local family cafés and free family exercise; check each local schedule.', playpark:'Commercial indoor playground; entry fee', parksNote:'Free open play at resident parks'
       },
       fi: {
-        skip:'Siirry tapahtumiin', brand:'ESPOO · HELSINKI · VANTAA', heading:'Tekemistä lasten kanssa', loading:'Ladataan tapahtumia...', languageLabel:'Kieli',
+        skip:'Siirry tapahtumiin', brand:'ESPOO · HELSINKI · VANTAA', heading:'Tekemistä pienten kanssa', loading:'Ladataan tapahtumia...', languageLabel:'Kieli',
         toDay:'Vaihda vaaleaan tilaan', toDark:'Vaihda tummaan tilaan', today:'Tänään', nextWeek:'Ensi viikko', days:'Päivät',
         filters:'Suodattimet', reset:'Tyhjennä',
         age:'Lapsen ikä', anyAge:'Kaikki iät', ageUnder1:'Alle 1 vuotta', ageYear:'{n} vuosi', ageYears:'{n} vuotta', age10Plus:'10–15 vuotta',
@@ -563,7 +591,7 @@
       get('directory').innerHTML = [...new Set(sources.map(s => s.group))].map(group => `<div class="dir-group"><h4>${escape(t(group))}</h4><div class="source-grid">${sources.filter(s => s.group === group).map(s => `<div class="source-item">${link(s[language], t(s.key))}<small>${escape(t(s.note))}</small></div>`).join('')}</div></div>`).join('');
       get('back-top').title = t('backTop'); get('back-top').setAttribute('aria-label', t('backTop'));
       document.documentElement.lang = language;
-      document.title = language === 'en' ? 'Leikki | Kids’ activities' : 'Leikki | Tekemistä lasten kanssa';
+      document.title = language === 'en' ? 'Leikki | Kids’ activities' : 'Leikki | Tekemistä pienten kanssa';
       applyTheme();
       syncDropdowns();
     }
