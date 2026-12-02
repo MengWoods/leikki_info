@@ -374,6 +374,14 @@
         toDay:'Switch to day mode', toDark:'Switch to dark mode', today:'Today', nextWeek:'Next week', days:'Days',
         weatherSample:'Sample forecast', weatherForecast:'Weather forecast', weatherData:'Weather data', weatherRain:'Rain', weatherSnow:'Snow',
         weatherClear:'Clear', weatherCloud:'Cloudy', weatherFog:'Fog', weatherThunder:'Thunderstorms',
+        weatherCode1:'Mostly clear', weatherCode2:'Partly cloudy', weatherCode51:'Light drizzle',
+        weatherCode53:'Moderate drizzle', weatherCode55:'Heavy drizzle', weatherCode56:'Light freezing drizzle',
+        weatherCode57:'Heavy freezing drizzle', weatherCode61:'Light rain', weatherCode63:'Moderate rain',
+        weatherCode65:'Heavy rain', weatherCode66:'Light freezing rain', weatherCode67:'Heavy freezing rain',
+        weatherCode71:'Light snow', weatherCode73:'Moderate snow', weatherCode75:'Heavy snow',
+        weatherCode77:'Snow grains', weatherCode80:'Light rain showers', weatherCode81:'Moderate rain showers',
+        weatherCode82:'Heavy rain showers', weatherCode85:'Light snow showers', weatherCode86:'Heavy snow showers',
+        weatherCode96:'Thunder and small hail', weatherCode97:'Heavy thunderstorms', weatherCode99:'Thunder and large hail',
         windLight:'Light wind', windBreezy:'Breezy', windStrong:'Strong wind',
         filters:'Filters', reset:'Clear',
         age:"Child's age", anyAge:'Any age', ageUnder1:'Under 1 year', ageYear:'{n} year', ageYears:'{n} years', age10Plus:'10–15 years',
@@ -411,6 +419,14 @@
         toDay:'Vaihda vaaleaan tilaan', toDark:'Vaihda tummaan tilaan', today:'Tänään', nextWeek:'Ensi viikko', days:'Päivät',
         weatherSample:'Esimerkkiennuste', weatherForecast:'Sääennuste', weatherData:'Säätiedot', weatherRain:'Sadetta', weatherSnow:'Lumisadetta',
         weatherClear:'Selkeää', weatherCloud:'Pilvistä', weatherFog:'Sumua', weatherThunder:'Ukkosta',
+        weatherCode1:'Enimmäkseen selkeää', weatherCode2:'Puolipilvistä', weatherCode51:'Heikkoa tihkua',
+        weatherCode53:'Kohtalaista tihkua', weatherCode55:'Voimakasta tihkua', weatherCode56:'Heikkoa jäätävää tihkua',
+        weatherCode57:'Voimakasta jäätävää tihkua', weatherCode61:'Heikkoa sadetta', weatherCode63:'Kohtalaista sadetta',
+        weatherCode65:'Voimakasta sadetta', weatherCode66:'Heikkoa jäätävää sadetta', weatherCode67:'Voimakasta jäätävää sadetta',
+        weatherCode71:'Heikkoa lumisadetta', weatherCode73:'Kohtalaista lumisadetta', weatherCode75:'Voimakasta lumisadetta',
+        weatherCode77:'Lumijyväsiä', weatherCode80:'Heikkoja sadekuuroja', weatherCode81:'Kohtalaisia sadekuuroja',
+        weatherCode82:'Voimakkaita sadekuuroja', weatherCode85:'Heikkoja lumikuuroja', weatherCode86:'Voimakkaita lumikuuroja',
+        weatherCode96:'Ukkosta ja pieniä rakeita', weatherCode97:'Voimakasta ukkosta', weatherCode99:'Ukkosta ja suuria rakeita',
         windLight:'Heikkoa tuulta', windBreezy:'Tuulista', windStrong:'Voimakasta tuulta',
         filters:'Suodattimet', reset:'Tyhjennä',
         age:'Lapsen ikä', anyAge:'Kaikki iät', ageUnder1:'Alle 1 vuotta', ageYear:'{n} vuosi', ageYears:'{n} vuotta', age10Plus:'10–15 vuotta',
@@ -484,9 +500,9 @@
     const icon = (d, attributes = '') => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${attributes}>${d}</svg>`;
     const showWeatherPreview = new URLSearchParams(location.search).get('weather-preview') === '1';
     const weatherSamples = [
-      { label:'weatherRain', low:1, high:5, windSpeed:7 },
-      { label:'weatherSnow', low:-4, high:-1, windSpeed:3 },
-      { label:'weatherCloud', low:0, high:3, windSpeed:12 }
+      { code:61, label:'weatherRain', low:1, high:5, windSpeed:7 },
+      { code:75, label:'weatherSnow', low:-4, high:-1, windSpeed:3 },
+      { code:2, label:'weatherCloud', low:0, high:3, windSpeed:12 }
     ];
     const weatherByDate = new Map();
     const weatherIcons = {
@@ -522,7 +538,7 @@
           const [code, low, high, windSpeed] = fields.map(field => daily[field]?.[index]);
           if (![code, low, high].every(Number.isFinite)) return;
           const label = weatherCondition(code);
-          weatherByDate.set(date, { label, low, high, windSpeed });
+          weatherByDate.set(date, { code, label, low, high, windSpeed });
         });
         const slot = get('day-weather');
         if (slot) slot.innerHTML = weatherCard(selectedDate);
@@ -794,9 +810,11 @@
       if (!weather) return '';
       const temperature = new Intl.NumberFormat(locale(), { maximumFractionDigits:0 });
       const wind = windLevel(weather.windSpeed);
+      const detailedLabel = `weatherCode${weather.code}`;
+      const condition = t(copy.en[detailedLabel] ? detailedLabel : weather.label);
       return `<section class="weather-card" aria-label="${escape(t(showWeatherPreview ? 'weatherSample' : 'weatherForecast'))}">
         ${icon(weatherIcons[weather.label])}
-        <p class="weather-summary"><span>${escape(t(weather.label))}</span><strong>${temperature.format(weather.low)} … ${temperature.format(weather.high)} °C</strong>${wind ? `<span>${escape(wind)}</span>` : ''}</p>
+        <p class="weather-summary"><span>${escape(condition)}</span><strong>${temperature.format(weather.low)} … ${temperature.format(weather.high)} °C</strong>${wind ? `<span>${escape(wind)}</span>` : ''}</p>
       </section>`;
     }
 
