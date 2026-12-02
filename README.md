@@ -4,6 +4,12 @@ A bilingual, mobile-friendly guide to family activities in **Espoo, Helsinki and
 
 English and dark mode are the defaults; a dropdown switches language and an icon button toggles dark/day mode. Both, plus the selected child age, city and price filter, are remembered. The calendar strip shows one tab per day (today through next Sunday) and the page lists only the selected day's activities; the selected day is kept in the URL hash (e.g. `#2026-11-10`) so it can be shared. Filters are one row of compact dropdowns, in this order: child age (under 1, individual ages 1–9, and 10–15), city (Espoo, Helsinki, Vantaa), price (any / free / paid), activity type (with counts for the selected day), plus order (recommended or by time). All dropdowns, including the language picker, use the site's own styled menus instead of the phone's native picker, with full keyboard support. Active filters are highlighted and a **Clear** link resets them. The indoor/outdoor setting filter was dropped because most source events do not state it; known settings still appear as card tags. The day tabs and filter row stay pinned to the top while scrolling; on phones the headline is hidden and the filter row scrolls sideways to save vertical space. A floating button in the lower-right corner returns to the top.
 
+## Weather
+
+The selected day shows a shared Helsinki-region forecast for Espoo, Helsinki, and Vantaa when data is available. The calendar requests three days from [Open-Meteo](https://open-meteo.com/en/docs) using central Helsinki as the forecast point. The forecast appears beside the date on wide screens and above the activities as a full-width card at 1040 px or below.
+
+Add `?weather-preview=1` to the calendar URL to review both layouts with sample forecasts. See the [weather calendar plan](docs/weather-calendar-plan.md) for the layout and fallback behavior.
+
 ## Run locally
 
 Requires Node.js 22 or newer.
