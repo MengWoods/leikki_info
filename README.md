@@ -6,7 +6,7 @@ English and dark mode are the defaults; a dropdown switches language and an icon
 
 ## Weather
 
-The selected day shows a shared Helsinki-region forecast for Espoo, Helsinki, and Vantaa when data is available. The calendar requests up to 16 days from [Open-Meteo](https://open-meteo.com/en/docs) using central Helsinki as the forecast point. The forecast appears beside the date on wide screens and above the activities as a full-width card at 720 px or below.
+The selected day shows a shared Helsinki-region forecast for Espoo, Helsinki, and Vantaa when data is available. The calendar requests up to 16 days from [Open-Meteo](https://open-meteo.com/en/docs) using central Helsinki as the forecast point. The forecast appears beside the date on wide screens and above the activities as a full-width card at 600 px or below.
 
 Add `?weather-preview=1` to the calendar URL to review both layouts with sample forecasts. See the [weather calendar plan](docs/weather-calendar-plan.md) for the layout and fallback behavior.
 

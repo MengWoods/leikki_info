@@ -143,16 +143,11 @@
     h2 { font-family:'Fraunces',serif; font-weight:500; font-size:26px; margin:0; }
     .day-heading .meta { font-size:13px; color:var(--muted); }
     #day-weather:empty { display:none; }
-    #day-weather { flex:1; min-width:0; }
-    .weather-card { display:flex; align-items:center; width:fit-content; gap:8px; padding:4px 10px; background:var(--surface); border:1px solid var(--line); border-radius:10px; white-space:nowrap; }
-    .weather-card svg { flex:none; width:20px; height:20px; color:var(--ink); }
-    .weather-summary { display:flex; align-items:baseline; gap:8px; margin:0; font-size:14px; }
-    .weather-summary strong { font-size:17px; }
-    @media (max-width:720px) {
-      #day-weather { order:1; flex-basis:100%; }
-      .weather-card { width:auto; padding:10px 12px; border-radius:12px; }
-      .weather-card svg { width:28px; height:28px; }
-    }
+    #day-weather { flex:1; min-width:max-content; }
+    .weather-card { display:flex; align-items:center; width:fit-content; gap:6px; padding:3px 8px; background:var(--surface); border:1px solid var(--line); border-radius:8px; white-space:nowrap; }
+    .weather-card svg { flex:none; width:16px; height:16px; color:var(--ink); }
+    .weather-summary { display:flex; align-items:baseline; gap:6px; margin:0; font-size:12px; }
+    .weather-summary strong { font-size:14px; }
     .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:start; }
     .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; min-width:0; box-shadow:var(--shadow); animation:arrive .25s ease-out both; transition:border-color .15s, transform .15s; }
     .card:hover { border-color:var(--green); }
@@ -244,6 +239,8 @@
     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .card { animation:none; } .back-top,.toolbar { transition:none; } }
     @media (max-width:960px) {
       .cards,.source-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .day-heading:has(.weather-card) { column-gap:8px; }
+      .day-heading:has(.weather-card) h2 { font-size:clamp(18px, 3vw, 26px); }
     }
     @media (max-width:600px) {
       .wrap { width:calc(100% - 32px); }
@@ -275,6 +272,10 @@
       .reset:hover { background:var(--raised); }
       .days { -webkit-mask-image:linear-gradient(to right,#000 88%,transparent); mask-image:linear-gradient(to right,#000 88%,transparent); }
       .day-heading { padding:14px 0 10px; row-gap:10px; }
+      .day-heading:has(.weather-card) h2 { font-size:22px; }
+      #day-weather { order:1; flex-basis:100%; min-width:0; }
+      .weather-card { width:auto; padding:6px 10px; }
+      .weather-card svg { width:22px; height:22px; }
       .cards { gap:12px; }
       .card-body { padding:14px 14px 12px; }
       .tags { margin:10px 0; }
@@ -373,6 +374,7 @@
         toDay:'Switch to day mode', toDark:'Switch to dark mode', today:'Today', nextWeek:'Next week', days:'Days',
         weatherSample:'Sample forecast', weatherForecast:'Weather forecast', weatherData:'Weather data', weatherRain:'Rain', weatherSnow:'Snow',
         weatherClear:'Clear', weatherCloud:'Cloudy', weatherFog:'Fog', weatherThunder:'Thunderstorms',
+        windLight:'Light wind', windBreezy:'Breezy', windStrong:'Strong wind',
         filters:'Filters', reset:'Clear',
         age:"Child's age", anyAge:'Any age', ageUnder1:'Under 1 year', ageYear:'{n} year', ageYears:'{n} years', age10Plus:'10–15 years',
         city:'City', allCities:'All cities', agesPicked:'Ages {n}', espooCity:'Espoo', helsinkiCity:'Helsinki', vantaaCity:'Vantaa',
@@ -409,6 +411,7 @@
         toDay:'Vaihda vaaleaan tilaan', toDark:'Vaihda tummaan tilaan', today:'Tänään', nextWeek:'Ensi viikko', days:'Päivät',
         weatherSample:'Esimerkkiennuste', weatherForecast:'Sääennuste', weatherData:'Säätiedot', weatherRain:'Sadetta', weatherSnow:'Lumisadetta',
         weatherClear:'Selkeää', weatherCloud:'Pilvistä', weatherFog:'Sumua', weatherThunder:'Ukkosta',
+        windLight:'Heikkoa tuulta', windBreezy:'Tuulista', windStrong:'Voimakasta tuulta',
         filters:'Suodattimet', reset:'Tyhjennä',
         age:'Lapsen ikä', anyAge:'Kaikki iät', ageUnder1:'Alle 1 vuotta', ageYear:'{n} vuosi', ageYears:'{n} vuotta', age10Plus:'10–15 vuotta',
         city:'Kaupunki', allCities:'Kaikki kaupungit', agesPicked:'Ikä {n}', espooCity:'Espoo', helsinkiCity:'Helsinki', vantaaCity:'Vantaa',
@@ -481,9 +484,9 @@
     const icon = (d, attributes = '') => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${attributes}>${d}</svg>`;
     const showWeatherPreview = new URLSearchParams(location.search).get('weather-preview') === '1';
     const weatherSamples = [
-      { label:'weatherRain', low:1, high:5 },
-      { label:'weatherSnow', low:-4, high:-1 },
-      { label:'weatherCloud', low:0, high:3 }
+      { label:'weatherRain', low:1, high:5, windSpeed:7 },
+      { label:'weatherSnow', low:-4, high:-1, windSpeed:3 },
+      { label:'weatherCloud', low:0, high:3, windSpeed:12 }
     ];
     const weatherByDate = new Map();
     const weatherIcons = {
@@ -505,10 +508,10 @@
     }
 
     async function loadWeather() {
-      const fields = ['weather_code', 'temperature_2m_min', 'temperature_2m_max'];
+      const fields = ['weather_code', 'temperature_2m_min', 'temperature_2m_max', 'wind_speed_10m_max'];
       const params = new URLSearchParams({
         latitude:'60.1699', longitude:'24.9384', timezone:'Europe/Helsinki',
-        forecast_days:'16', daily:fields.join(',')
+        forecast_days:'16', wind_speed_unit:'ms', daily:fields.join(',')
       });
       try {
         const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`, { signal:AbortSignal.timeout(6000) });
@@ -516,10 +519,10 @@
         const { daily } = await response.json();
         if (!Array.isArray(daily?.time)) return;
         daily.time.forEach((date, index) => {
-          const [code, low, high] = fields.map(field => daily[field]?.[index]);
+          const [code, low, high, windSpeed] = fields.map(field => daily[field]?.[index]);
           if (![code, low, high].every(Number.isFinite)) return;
           const label = weatherCondition(code);
-          weatherByDate.set(date, { label, low, high });
+          weatherByDate.set(date, { label, low, high, windSpeed });
         });
         const slot = get('day-weather');
         if (slot) slot.innerHTML = weatherCard(selectedDate);
@@ -779,13 +782,21 @@
     }
 
     /* ---------- Render ---------- */
+    function windLevel(speed) {
+      if (!Number.isFinite(speed)) return '';
+      if (speed >= 11) return t('windStrong');
+      if (speed >= 5) return t('windBreezy');
+      return t('windLight');
+    }
+
     function weatherCard(date) {
       const weather = showWeatherPreview ? weatherSamples[visibleDays.indexOf(date)] : weatherByDate.get(date);
       if (!weather) return '';
       const temperature = new Intl.NumberFormat(locale(), { maximumFractionDigits:0 });
+      const wind = windLevel(weather.windSpeed);
       return `<section class="weather-card" aria-label="${escape(t(showWeatherPreview ? 'weatherSample' : 'weatherForecast'))}">
         ${icon(weatherIcons[weather.label])}
-        <p class="weather-summary"><span>${escape(t(weather.label))}</span><strong>${temperature.format(weather.low)} … ${temperature.format(weather.high)} °C</strong></p>
+        <p class="weather-summary"><span>${escape(t(weather.label))}</span><strong>${temperature.format(weather.low)} … ${temperature.format(weather.high)} °C</strong>${wind ? `<span>${escape(wind)}</span>` : ''}</p>
       </section>`;
     }
 
