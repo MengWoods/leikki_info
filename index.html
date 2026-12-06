@@ -46,8 +46,28 @@
     /* Header */
     header { background:var(--surface); border-bottom:1px solid var(--line); }
     .top { display:flex; justify-content:space-between; align-items:center; min-height:68px; gap:16px; }
-    .brand { font-family:'Fraunces',serif; font-size:30px; line-height:1; color:var(--green); text-decoration:none; display:flex; align-items:center; gap:10px; }
-    .brand-train { flex:none; width:26px; height:26px; margin-right:-10px; transform:scaleX(-1); }
+    .brand { position:relative; overflow:clip; padding:4px 0 4px 30px; font-family:'Fraunces',serif; font-size:30px; line-height:1; color:var(--green); text-decoration:none; }
+    .brand-car,.brand-exhaust { position:absolute; top:50%; width:26px; height:26px; transform:translateY(-50%); }
+    .brand-car { z-index:1; left:0; }
+    .brand-exhaust { left:64%; opacity:0; fill:var(--ink); overflow:visible; transform-origin:right center; }
+    .brand-exhaust:nth-of-type(2) { left:38%; }
+    .brand-exhaust:nth-of-type(3) { left:13%; }
+    .brand-copy { display:flex; align-items:center; gap:10px; }
+    @media (prefers-reduced-motion:no-preference) {
+      .brand-driving .brand-car { animation:brand-drive 950ms cubic-bezier(.35,.05,.22,1) both; }
+      .brand-driving .brand-copy { animation:brand-reveal 950ms cubic-bezier(.35,.05,.22,1) both; }
+      .brand-driving .brand-exhaust { animation:brand-puff 1400ms linear 260ms both; }
+      .brand-driving .brand-exhaust:nth-of-type(2) { animation-delay:365ms; }
+      .brand-driving .brand-exhaust:nth-of-type(3) { animation-delay:540ms; }
+    }
+    @keyframes brand-drive { from { left:100%; } to { left:0; } }
+    @keyframes brand-reveal { from { clip-path:inset(-4px 0 -4px 100%); } to { clip-path:inset(-4px 0 -4px 0); } }
+    @keyframes brand-puff {
+      from { opacity:0; transform:translateY(-50%) scale(.9); }
+      6% { opacity:.85; }
+      40% { opacity:.72; }
+      to { opacity:0; transform:translate(8px,calc(-50% - 5px)) scale(1.35); }
+    }
     .brand-name { display:inline-flex; align-items:baseline; white-space:nowrap; }
     .brand-tag {
       position:relative; margin-left:5px; padding:2px 4px 2px 9px; border-radius:3px 5px 5px 3px;
@@ -290,9 +310,6 @@
       h2 { font-size:22px; }
       .back-top { right:16px; bottom:16px; }
     }
-    @media (max-width:350px) {
-      .brand-train { display:none; }
-    }
   </style>
 </head>
 <body>
@@ -300,15 +317,34 @@
   <header>
     <div class="wrap top">
       <a class="brand" href="./" aria-label="Leikki Info">
-        <svg class="brand-train" viewBox="0 0 32 32" aria-hidden="true">
-          <path fill="currentColor" d="M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v7h10a3 3 0 0 1 3 3v6H3z"/>
-          <path fill="var(--surface)" d="M6 9h7v5H6z"/>
-          <path fill="#f8d278" d="M22 9h6v3h-1v4h-4v-4h-1z"/>
-          <circle cx="9" cy="24" r="5" fill="#f8d278" stroke="var(--surface)" stroke-width="1.5"/>
-          <circle cx="24" cy="24" r="4" fill="#f8d278" stroke="var(--surface)" stroke-width="1.5"/>
+        <svg class="brand-exhaust" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="31" cy="19" r="3.5"/>
+          <circle cx="36" cy="17" r="5"/>
+          <circle cx="42" cy="14" r="6"/>
         </svg>
-        <span class="brand-name">Leikki<span class="brand-tag">info</span></span>
-        <small data-i18n="brand">ESPOO · HELSINKI · VANTAA</small>
+        <svg class="brand-exhaust" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="32" cy="20" r="4"/>
+          <circle cx="38" cy="20" r="5.5"/>
+          <circle cx="44" cy="17" r="6.5"/>
+        </svg>
+        <svg class="brand-exhaust" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="31" cy="20" r="3.5"/>
+          <circle cx="37" cy="17" r="5"/>
+          <circle cx="43" cy="14" r="6"/>
+        </svg>
+        <svg class="brand-car" viewBox="0 0 32 32" aria-hidden="true">
+          <g transform="translate(32 0) scale(-1 1)">
+            <path fill="currentColor" d="M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v7h10a3 3 0 0 1 3 3v6H3z"/>
+            <path fill="var(--surface)" d="M6 9h7v5H6z"/>
+            <path fill="#f8d278" d="M22 9h6v3h-1v4h-4v-4h-1z"/>
+            <circle cx="9" cy="24" r="5" fill="#f8d278" stroke="var(--surface)" stroke-width="1.5"/>
+            <circle cx="24" cy="24" r="4" fill="#f8d278" stroke="var(--surface)" stroke-width="1.5"/>
+          </g>
+        </svg>
+        <span class="brand-copy">
+          <span class="brand-name">Leikki<span class="brand-tag">info</span></span>
+          <small data-i18n="brand">ESPOO · HELSINKI · VANTAA</small>
+        </span>
       </a>
       <div class="header-controls">
         <div class="lang">
@@ -372,6 +408,21 @@
   <noscript><p class="wrap">JavaScript is needed to display the calendar. / Kalenteri tarvitsee JavaScriptin.</p></noscript>
 
   <script type="module">
+    const brand = document.querySelector('.brand');
+    function driveBrandCar() {
+      brand.classList.remove('brand-driving');
+      brand.getBoundingClientRect();
+      brand.classList.add('brand-driving');
+    }
+
+    driveBrandCar();
+    brand.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || brand.href !== location.href) return;
+      event.preventDefault();
+      window.scrollTo({ top:0 });
+      driveBrandCar();
+    });
+
     const copy = {
       en: {
         skip:'Skip to activities', brand:'ESPOO · HELSINKI · VANTAA', heading:'Things to do with little ones', loading:'Loading activities...', languageLabel:'Language',
