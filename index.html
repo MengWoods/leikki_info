@@ -85,11 +85,14 @@
     .days { position:relative; display:flex; gap:6px; overflow-x:auto; padding:10px 0 8px; scrollbar-width:none; }
     .days::-webkit-scrollbar { display:none; }
     .day-tab { flex:1 0 74px; display:flex; flex-direction:column; align-items:center; gap:1px; padding:6px 4px 7px; border-radius:10px; border:1px solid transparent; background:transparent; color:var(--muted); font-size:12px; position:relative; }
+    .day-tab.weekend { background:var(--raised); }
+    .day-tab.holiday::after { content:""; position:absolute; inset-block-start:5px; inset-inline-end:5px; width:5px; height:5px; border-radius:50%; background:var(--green); pointer-events:none; }
     .day-tab:hover { background:var(--raised); }
     .day-tab strong { font-size:19px; line-height:1.2; color:var(--ink); font-variant-numeric:tabular-nums; }
     .day-tab .count { font-size:11px; font-weight:700; color:var(--green); min-height:16px; }
     .day-tab.empty-day .count { color:var(--muted); font-weight:500; opacity:.7; }
     .day-tab[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:#ffffffd9; }
+    .day-tab.holiday[aria-selected="true"]::after { background:var(--on-accent); }
     .day-tab[aria-selected="true"] strong, .day-tab[aria-selected="true"] .count { color:var(--on-accent); }
     .day-tab .today { font-weight:700; }
     .week-divider { flex:0 0 auto; align-self:stretch; display:flex; align-items:center; padding:0 2px; }
@@ -142,6 +145,7 @@
     .day-heading { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; padding:22px 0 14px; }
     h2 { font-family:'Fraunces',serif; font-weight:500; font-size:26px; margin:0; }
     .day-heading .meta { font-size:13px; color:var(--muted); }
+    .day-heading .holiday-name { display:block; margin-top:4px; font-size:13px; font-weight:600; color:var(--muted); }
     #day-weather:empty { display:none; }
     #day-weather { flex:1; min-width:max-content; }
     .weather-card { display:flex; align-items:center; width:fit-content; gap:6px; padding:3px 8px; background:var(--surface); border:1px solid var(--line); border-radius:8px; white-space:nowrap; }
@@ -577,6 +581,52 @@
       return `${p.year}-${p.month}-${p.day}`;
     }
     const addDays = (iso, n) => { const d = new Date(noon(iso)); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
+    const weekday = iso => new Date(noon(iso)).getUTCDay();
+
+    const fixedHolidays = {
+      '01-01': { fi:'Uudenvuodenpäivä', en:'New Year’s Day' },
+      '01-06': { fi:'Loppiainen', en:'Epiphany' },
+      '05-01': { fi:'Vappu', en:'May Day' },
+      '12-06': { fi:'Itsenäisyyspäivä', en:'Independence Day' },
+      '12-24': { fi:'Jouluaatto', en:'Christmas Eve' },
+      '12-25': { fi:'Joulupäivä', en:'Christmas Day' },
+      '12-26': { fi:'Tapaninpäivä', en:'Boxing Day' }
+    };
+
+    function easterSunday(year) {
+      // Gregorian Easter calculation (Meeus/Jones/Butcher).
+      const goldenNumber = year % 19;
+      const century = Math.floor(year / 100);
+      const yearOfCentury = year % 100;
+      const moon = (19 * goldenNumber + century - Math.floor(century / 4)
+        - Math.floor((century - Math.floor((century + 8) / 25) + 1) / 3) + 15) % 30;
+      const sunday = (32 + 2 * (century % 4) + 2 * Math.floor(yearOfCentury / 4)
+        - moon - yearOfCentury % 4) % 7;
+      const correction = Math.floor((goldenNumber + 11 * moon + 22 * sunday) / 451);
+      const date = moon + sunday - 7 * correction + 114;
+      return `${year}-0${Math.floor(date / 31)}-${String(date % 31 + 1).padStart(2, '0')}`;
+    }
+
+    function holidayName(iso) {
+      const year = iso.slice(0, 4);
+      const monthDay = iso.slice(5);
+      const easter = easterSunday(Number(year));
+      const midsummerStart = `${year}-06-20`;
+      const midsummer = addDays(midsummerStart, 6 - weekday(midsummerStart));
+      const allSaintsStart = `${year}-10-31`;
+      const allSaints = addDays(allSaintsStart, 6 - weekday(allSaintsStart));
+      const movableHolidays = {
+        [addDays(easter, -2)]: { fi:'Pitkäperjantai', en:'Good Friday' },
+        [easter]: { fi:'Pääsiäispäivä', en:'Easter Sunday' },
+        [addDays(easter, 1)]: { fi:'Toinen pääsiäispäivä', en:'Easter Monday' },
+        [addDays(easter, 39)]: { fi:'Helatorstai', en:'Ascension Day' },
+        [addDays(easter, 49)]: { fi:'Helluntaipäivä', en:'Pentecost' },
+        [addDays(midsummer, -1)]: { fi:'Juhannusaatto', en:'Midsummer Eve' },
+        [midsummer]: { fi:'Juhannuspäivä', en:'Midsummer Day' },
+        [allSaints]: { fi:'Pyhäinpäivä', en:'All Saints’ Day' }
+      };
+      return [fixedHolidays[monthDay], movableHolidays[iso]].map(text).filter(Boolean).join(' / ');
+    }
 
     /* ---------- Custom dropdowns (native <select> keeps the state) ---------- */
     const menu = document.createElement('ul');
@@ -826,7 +876,7 @@
         return;
       }
       const now = new Date(), todayISO = formatISO(now);
-      const nextMondayISO = addDays(todayISO, 8 - (new Date(noon(todayISO)).getUTCDay() || 7));
+      const nextMondayISO = addDays(todayISO, 8 - (weekday(todayISO) || 7));
       const requiredEndISO = addDays(nextMondayISO, 7);
       visibleDays = data.week.days.filter(d => d >= todayISO && d < requiredEndISO);
       if (!visibleDays.includes(selectedDate)) selectedDate = visibleDays[0] ?? null;
@@ -864,7 +914,15 @@
         const count = filtered.filter(a => a.date === date && !dislikes.has(a.id)).length;
         const divider = date === nextMondayISO && date !== visibleDays[0] ? `<div class="week-divider" aria-hidden="true"><span>${escape(t('nextWeek'))}</span></div>` : '';
         const selected = date === selectedDate;
-        return `${divider}<button type="button" role="tab" class="day-tab${count ? '' : ' empty-day'}" data-date="${date}" aria-selected="${selected}" tabindex="${selected ? 0 : -1}" aria-controls="results">
+        const holiday = holidayName(date);
+        const weekend = [0, 6].includes(weekday(date)) ? ' weekend' : '';
+        const holidayLabel = holiday ? [
+          date === todayISO ? t('today') : '',
+          format(noon(date), { weekday:'long', day:'numeric', month:'long' }),
+          holiday,
+          `${count} ${t(count === 1 ? 'activity' : 'activities')}`
+        ].filter(Boolean).join(', ') : '';
+        return `${divider}<button type="button" role="tab" class="day-tab${count ? '' : ' empty-day'}${weekend}${holiday ? ' holiday' : ''}" data-date="${date}" aria-selected="${selected}" tabindex="${selected ? 0 : -1}" aria-controls="results"${holiday ? ` aria-label="${escape(holidayLabel)}"` : ''}>
           <span class="${date === todayISO ? 'today' : ''}">${escape(date === todayISO ? t('today') : format(noon(date),{weekday:'short'}))}</span>
           <strong>${Number(date.slice(-2))}</strong><span class="count">${count}</span></button>`;
       }).join('');
@@ -905,7 +963,8 @@
       const emptyMessage = anyThatDay ? 'noResults' : selectedDate === todayISO && finished.length ? 'noUpcoming' : 'noEvents';
       const idx = visibleDays.indexOf(selectedDate);
       const prev = visibleDays[idx - 1], next = visibleDays[idx + 1];
-      get('results').innerHTML = `<div class="day-heading"><h2>${escape(format(noon(selectedDate),{weekday:'long',day:'numeric',month:'long'}))}</h2><div id="day-weather">${weatherCard(selectedDate)}</div><span class="meta">${day.length} ${escape(t(day.length === 1 ? 'activity' : 'activities'))}</span></div>`
+      const selectedHoliday = holidayName(selectedDate);
+      get('results').innerHTML = `<div class="day-heading"><h2>${escape(format(noon(selectedDate),{weekday:'long',day:'numeric',month:'long'}))}${selectedHoliday ? `<span class="holiday-name">${escape(selectedHoliday)}</span>` : ''}</h2><div id="day-weather">${weatherCard(selectedDate)}</div><span class="meta">${day.length} ${escape(t(day.length === 1 ? 'activity' : 'activities'))}</span></div>`
         + (day.length ? `<div class="cards">${day.map(card).join('')}</div>`
           : `<div class="empty"><p>${escape(t(emptyMessage))}</p>${anyThatDay && n ? `<button type="button" class="btn" data-reset>${escape(t('reset'))}</button>` : ''}</div>`)
         + (dislikedDay.length ? `<details class="disliked-section"${dislikedOpen ? ' open' : ''}><summary>${escape(t('dislikedSection', dislikedDay.length))}</summary><div class="cards">${dislikedDay.map(card).join('')}</div></details>` : '')
