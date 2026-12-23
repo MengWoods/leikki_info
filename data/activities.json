@@ -1,12 +1,11 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-22T03:42:38.788Z",
+  "generatedAt": "2026-12-23T03:08:29.079Z",
   "week": {
-    "start": "2026-12-22",
+    "start": "2026-12-23",
     "end": "2027-01-04",
     "nextWeekStart": "2026-12-28",
     "days": [
-      "2026-12-22",
       "2026-12-23",
       "2026-12-24",
       "2026-12-25",
@@ -26,1817 +25,20 @@
       "id": "espoo",
       "name": "City of Espoo",
       "url": "https://api.espoo.fi/events/v1/",
-      "status": "failed",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
-      "error": "fetch failed",
-      "count": 58
+      "status": "ok",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
+      "count": 56
     },
     {
       "id": "helsinki",
       "name": "Linked Events (Helsinki, Espoo, Vantaa)",
       "url": "https://api.hel.fi/linkedevents/v1/",
       "status": "ok",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "count": 125
+      "checkedAt": "2026-12-23T03:08:29.079Z",
+      "count": 101
     }
   ],
   "activities": [
-    {
-      "id": "helsinki:agrhrd22wa",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T07:00:00Z",
-      "end": "2026-12-22T14:00:00Z",
-      "title": {
-        "fi": "Leikkipuisto Hillerin joulunaika"
-      },
-      "description": {
-        "fi": "Aamupäivän tuokio pikkulapsiperheille, iltapäivän tuokio koululaisille. Tiistaina 22.12. klo 10 Tonttudisko ja klo 13 lautapeli-olympialaiset"
-      },
-      "category": "play",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Playground Hilleri",
-        "fi": "Leikkipuisto Hilleri"
-      },
-      "address": {
-        "en": "Hillerikuja 6",
-        "fi": "Hillerikuja 6"
-      },
-      "languages": [],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agrhrd22wa",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrd22wa"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/joulutonttu_apAqPPQ.jpg",
-        "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "cc_by"
-      },
-      "score": {
-        "value": 60,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "play",
-            "points": 25
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agrfbrp2ge",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T07:00:00Z",
-      "end": "2026-12-22T18:00:00Z",
-      "title": {
-        "fi": "Emilia Erfving: Kasa ja kuusi -näyttely"
-      },
-      "description": {
-        "fi": "Kuvittaja ja kuvakirjailija Emilia Erfvingin näyttely Jätkäsaaren kirjastossa."
-      },
-      "category": "creative",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Jätkäsaari Library",
-        "fi": "Jätkäsaaren kirjasto"
-      },
-      "address": {
-        "en": "Tyynenmerenkatu 1",
-        "fi": "Tyynenmerenkatu 1"
-      },
-      "languages": [],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agrfbrp2ge",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfbrp2ge"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/Mediasis%C3%A4lt%C3%B6_33.jfif",
-        "credit": "Jenna Nokkala / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 55,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "creative",
-            "points": 20
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agriq2oswi",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T08:00:00Z",
-      "end": "2026-12-22T08:30:00Z",
-      "title": {
-        "fi": "Joulunaika Mäkitorpassa"
-      },
-      "description": {
-        "fi": "Joululomalla Mäkitorppa on avoinna klo 9-16"
-      },
-      "category": "movement",
-      "environment": "outdoor",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Playground Mäkitorppa",
-        "fi": "Leikkipuisto Mäkitorppa"
-      },
-      "address": {
-        "en": "Mäkitorpantie 42",
-        "fi": "Mäkitorpantie 42"
-      },
-      "languages": [
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agriq2oswi",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq2oswi"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/porot.jpg",
-        "credit": "Lp Mäkitorppa / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "cc_by"
-      },
-      "score": {
-        "value": 75,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "movement",
-            "points": 30
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agrhrsldkm",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T08:00:00Z",
-      "end": "2026-12-22T09:00:00Z",
-      "title": {
-        "fi": "Vauva- ja taaperotreffit"
-      },
-      "description": {
-        "fi": "Leikkipuisto Linjassa vauva- ja taaperotreffit klo 10-11, tervetuloa!"
-      },
-      "category": "play",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Playground Linja",
-        "fi": "Leikkipuisto Linja"
-      },
-      "address": {
-        "en": "Toinen linja 6",
-        "fi": "Toinen linja 6"
-      },
-      "languages": [],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agrhrsldkm",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrsldkm"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/nuket.leikkip%C3%B6yt%C3%A4ll%C3%A4_72EHRJG.jpg",
-        "credit": "sahrami / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 70,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "play",
-            "points": 25
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agrf6r4eom",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T08:00:00Z",
-      "end": "2026-12-22T09:30:00Z",
-      "title": {
-        "fi": "Perheaamu"
-      },
-      "description": {
-        "fi": "Yhdessäoloa ja ohjattua tekemistä perheille Leikkipuisto Sepässä."
-      },
-      "category": "movement",
-      "environment": "indoor",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Playground Seppä",
-        "fi": "Leikkipuisto Seppä"
-      },
-      "address": {
-        "en": "Sepänkatu 2",
-        "fi": "Sepänkatu 2"
-      },
-      "languages": [],
-      "registrationUrl": null,
-      "infoUrls": {
-        "fi": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-seppa"
-      },
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agrf6r4eom",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrf6r4eom"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/perheaamu_siVzcQt.jpg",
-        "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 75,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "movement",
-            "points": 30
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agrfjvofva",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T08:00:00Z",
-      "end": "2026-12-22T09:00:00Z",
-      "title": {
-        "fi": "Vauva- ja taaperotreffit"
-      },
-      "description": {
-        "fi": "Vauva- ja taaperotreffit"
-      },
-      "category": "creative",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Playground Lehdokki",
-        "fi": "Leikkipuisto Lehdokki"
-      },
-      "address": {
-        "en": "Kasöörinkatu 3",
-        "fi": "Kasöörinkatu 3"
-      },
-      "languages": [
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agrfjvofva",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfjvofva"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": null,
-      "score": {
-        "value": 65,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "creative",
-            "points": 20
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agrbn62zc4",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T08:00:00Z",
-      "end": "2026-12-22T08:30:00Z",
-      "title": {
-        "fi": "Joulun odotusta pikkulapsiperheille"
-      },
-      "description": {
-        "fi": "klo 10 - 10.30 Musiikkituokio"
-      },
-      "category": "creative",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Playground Maatulli",
-        "fi": "Leikkipuisto Maatulli"
-      },
-      "address": {
-        "en": "Maatullinkuja 8 K",
-        "fi": "Maatullinkuja 8 K"
-      },
-      "languages": [
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agrbn62zc4",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbn62zc4"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/Kuutti_musisoi_vauvat_xiWa7Lb.jpg",
-        "credit": "Perhetalo Kuutti / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "cc_by"
-      },
-      "score": {
-        "value": 65,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "creative",
-            "points": 20
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agrbn4xsse",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T08:00:00Z",
-      "end": "2026-12-22T10:00:00Z",
-      "title": {
-        "fi": "Paistetaan pipareita yhdessä!"
-      },
-      "description": {
-        "fi": "Piparkakkujen paistoa yhdessä"
-      },
-      "category": "play",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Playground Maasälpä",
-        "fi": "Leikkipuisto Maasälpä"
-      },
-      "address": {
-        "en": "Maasälväntie 3a",
-        "fi": "Maasälväntie 3a"
-      },
-      "languages": [],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agrbn4xsse",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbn4xsse"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/tonttu-poro-pipari-is-1024x650.jpg",
-        "credit": "- / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 70,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "play",
-            "points": 25
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agq7groccq",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T08:00:00Z",
-      "end": "2026-12-22T09:30:00Z",
-      "title": {
-        "fi": "Puuhapaja: Kädentaitoa ja taiteilua kaikenikäisille"
-      },
-      "description": {
-        "fi": "Leikkipuiston puuhapajaan ovat kaikki tervetulleita! Puuhapajassa taiteillaan ja askarrellaan monipuolisesti vaihtuvilla teemoilla."
-      },
-      "category": "play",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Playground Kiikku",
-        "fi": "Leikkipuisto Kiikku"
-      },
-      "address": {
-        "en": "Kiikku 6",
-        "fi": "Kiikku 6"
-      },
-      "languages": [
-        "en",
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agq7groccq",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq7groccq"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/Askartelu_unsplash.jpg",
-        "credit": "Photo by Иралия Ильясова on Unsplash / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 70,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "play",
-            "points": 25
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agqcgtkbam",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T08:00:00Z",
-      "end": "2026-12-22T08:30:00Z",
-      "title": {
-        "fi": "Taiteiden tiistai"
-      },
-      "description": {
-        "fi": "Tervetuloa taiteilemaan vaihtuvin teemoin!"
-      },
-      "category": "creative",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Playground Mellunmäki",
-        "fi": "Leikkipuisto Mellunmäki"
-      },
-      "address": {
-        "en": "Pyhätunturintie 2",
-        "fi": "Pyhätunturintie 2"
-      },
-      "languages": [
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {
-        "fi": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-mellunmaki"
-      },
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agqcgtkbam",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgtkbam"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/Askartelu_unsplash.jpg",
-        "credit": "Photo by Иралия Ильясова on Unsplash / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 65,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "creative",
-            "points": 20
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agqyzvdaou",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T08:00:00Z",
-      "end": "2026-12-22T09:00:00Z",
-      "title": {
-        "fi": "Pienten aamut"
-      },
-      "description": {
-        "fi": "Pienten aamut"
-      },
-      "category": "play",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": true,
-      "ages": {
-        "min": 0,
-        "max": 3,
-        "confirmed": true
-      },
-      "venue": {
-        "en": "Jakomäki Library",
-        "fi": "Jakomäen kirjasto"
-      },
-      "address": {
-        "en": "Jakomäenpolku 3",
-        "fi": "Jakomäenpolku 3"
-      },
-      "languages": [],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agqyzvdaou",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqyzvdaou"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/Kuva1_1_n645VyB.png",
-        "credit": "kirjasto / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 95,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "play",
-            "points": 25
-          },
-          {
-            "key": "knownAge",
-            "points": 15
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "dropIn",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agqbrvm26q",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T08:00:00Z",
-      "end": "2026-12-22T09:00:00Z",
-      "title": {
-        "fi": "Lammen musiikkihetki"
-      },
-      "description": {
-        "fi": "Lammen musiikkihetki joka tiistai 0-6-vuotiaille yhdessä vanhemman kanssa. Laulua, rytmisoittimia sekä tanssia."
-      },
-      "category": "movement",
-      "environment": "indoor",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": 0,
-        "max": 6,
-        "confirmed": true
-      },
-      "venue": {
-        "en": "Playground Lampi",
-        "fi": "Leikkipuisto Lampi"
-      },
-      "address": {
-        "en": "Sakara 3",
-        "fi": "Sakara 3"
-      },
-      "languages": [
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agqbrvm26q",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqbrvm26q"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/musiikki_mbNH8cm.jpg",
-        "credit": "leikkipuisto Lampi / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "cc_by"
-      },
-      "score": {
-        "value": 90,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "movement",
-            "points": 30
-          },
-          {
-            "key": "knownAge",
-            "points": 15
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agriswzoom",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T08:30:00Z",
-      "end": "2026-12-22T12:00:00Z",
-      "title": {
-        "en": "Playground Loru's schedule 14.12.–18.12.",
-        "fi": "Leikkipuisto Lorun viikko-ohjelma 21.12.–8.1."
-      },
-      "description": {
-        "en": "Loru offers activities for babies, toddlers and families.",
-        "fi": "Leikkipuisto Loru tarjoaa toimintaa vauvoille, taaperoille ja perheille."
-      },
-      "category": "movement",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Helsinki Central Library Oodi",
-        "fi": "Keskustakirjasto Oodi"
-      },
-      "address": {
-        "en": "Töölönlahdenkatu 4",
-        "fi": "Töölönlahdenkatu 4"
-      },
-      "languages": [
-        "fi",
-        "sv"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agriswzoom",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriswzoom"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/Leikkipuisto.jfif",
-        "credit": "Leikkipuisto Loru / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 65,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "movement",
-            "points": 30
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agriq2b3di",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T08:30:00Z",
-      "end": "2026-12-22T09:00:00Z",
-      "title": {
-        "fi": "Musiikkihetki"
-      },
-      "description": {
-        "fi": "Leikkipuiston musiikkituokioihin ovat kaikki tervetulleita! Lauletaan, musisoidaan ja lorutellaan - rytmi tarttuu varpaisiin ja sormiin."
-      },
-      "category": "play",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": 6,
-        "confirmed": true
-      },
-      "venue": {
-        "en": "Playground Iso-Antti",
-        "fi": "Leikkipuisto Iso-Antti"
-      },
-      "address": {
-        "en": "Valkovuokonpolku 20",
-        "fi": "Valkovuokonpolku 20"
-      },
-      "languages": [
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agriq2b3di",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq2b3di"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/Kuutti_musisoi_vauvat_xiWa7Lb.jpg",
-        "credit": "Perhetalo Kuutti / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "cc_by"
-      },
-      "score": {
-        "value": 85,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "play",
-            "points": 25
-          },
-          {
-            "key": "knownAge",
-            "points": 15
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agrbn6v2y4",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T08:30:00Z",
-      "end": "2026-12-22T09:00:00Z",
-      "title": {
-        "fi": "Laulu/loru tuokio"
-      },
-      "description": {
-        "fi": "Tervetuloa laulu/loru tuokioon puiston sisälle."
-      },
-      "category": "creative",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Playground Filpus",
-        "fi": "Leikkipuisto Filpus"
-      },
-      "address": {
-        "en": "Ampujantie 3",
-        "fi": "Ampujantie 3"
-      },
-      "languages": [
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {
-        "fi": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-filpus"
-      },
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agrbn6v2y4",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbn6v2y4"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/Lumiukko_lukutuokio_WXaKmmB.png",
-        "credit": "Canva / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 65,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "creative",
-            "points": 20
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agrhr3jyl4",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T11:00:00Z",
-      "end": "2026-12-22T13:00:00Z",
-      "title": {
-        "fi": "Talviset tonttutarinat"
-      },
-      "description": {
-        "fi": "Linjassa tarjolla koululaisille tekemistä tarinoiden parissa. Sisätiloissa voi myös leikkiä ja pelailla, tervetuloa! Omat eväät mukaan."
-      },
-      "category": "play",
-      "environment": "indoor",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Playground Linja",
-        "fi": "Leikkipuisto Linja"
-      },
-      "address": {
-        "en": "Toinen linja 6",
-        "fi": "Toinen linja 6"
-      },
-      "languages": [
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agrhr3jyl4",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhr3jyl4"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/WhatsApp_Image_2025-05-21_at_15.30.49.jpeg",
-        "credit": "Linked events kuvat / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 70,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "play",
-            "points": 25
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agrf55nni4",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T11:00:00Z",
-      "end": "2026-12-22T13:00:00Z",
-      "title": {
-        "fi": "Välipäivien leffanäytökset"
-      },
-      "description": {
-        "fi": "Tervetuloa leffaan välipäivinä! Leffat alkavat aina klo 13. Lasten ja nuorten leffat maanantaisin, aikuisten tiistaisin."
-      },
-      "category": "creative",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": true,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Myllypuro Library",
-        "fi": "Myllypuron kirjasto"
-      },
-      "address": {
-        "en": "Kiviparintie 2",
-        "fi": "Kiviparintie 2"
-      },
-      "languages": [
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agrf55nni4",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrf55nni4"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/V%C3%A4lip%C3%A4ivien_leffat.jpg",
-        "credit": "Niko Sihvonen / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 75,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "creative",
-            "points": 20
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "dropIn",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agrfmit73y",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T11:15:00Z",
-      "end": "2026-12-22T16:00:00Z",
-      "title": {
-        "fi": "Nuorten budjetin elokuvaretki"
-      },
-      "description": {
-        "fi": "Nuorten budjetin elokuvaretki Itäkeskuksen Finnkinoon!"
-      },
-      "category": "creative",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": 13,
-        "max": 17,
-        "confirmed": true
-      },
-      "venue": {
-        "fi": "Luuppi Nuorisotalo"
-      },
-      "address": {
-        "en": "Ostostie 4",
-        "fi": "Ostostie 4"
-      },
-      "languages": [],
-      "registrationUrl": null,
-      "infoUrls": {
-        "fi": "https://nuorten.hel.fi/nuorisotalot/luuppi-nuorisotalo/"
-      },
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agrfmit73y",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfmit73y"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/movie.jpeg",
-        "credit": "Movie / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 70,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "creative",
-            "points": 20
-          },
-          {
-            "key": "knownAge",
-            "points": 15
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "espooevents:agqiyr5zna",
-      "city": "espoo",
-      "date": "2026-12-22",
-      "start": "2026-12-22T13:00:00Z",
-      "end": "2026-12-22T16:00:00Z",
-      "title": {
-        "fi": "Skeittikerho"
-      },
-      "description": {
-        "fi": "Avoin skeittikerho lajista kiinnostuneille"
-      },
-      "category": "creative",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": 9,
-        "max": 17,
-        "confirmed": true
-      },
-      "venue": {
-        "fi": "Tuulimäen skeittihalli"
-      },
-      "address": {
-        "en": "Itätuulenkuja 9",
-        "fi": "Itätuulenkuja 9"
-      },
-      "languages": [],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://www.espoo.fi/en/events/espooevents:agqiyr5zna",
-        "fi": "https://www.espoo.fi/fi/events/espooevents:agqiyr5zna"
-      },
-      "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
-      "image": null,
-      "score": {
-        "value": 70,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "creative",
-            "points": 20
-          },
-          {
-            "key": "knownAge",
-            "points": 15
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      },
-      "stale": true
-    },
-    {
-      "id": "espooevents:agqfzh3a3e",
-      "city": "espoo",
-      "date": "2026-12-22",
-      "start": "2026-12-22T13:30:00Z",
-      "end": "2026-12-22T14:30:00Z",
-      "title": {
-        "en": "Library club",
-        "fi": "Kirjastokerho"
-      },
-      "description": {
-        "en": "Come do your homework, read, play boardgames, color, and relax in a safe and welcoming space!",
-        "fi": "Tule pelaamaan lautapelejä, askartelemaan, lukemaan ja viettämään aikaa turvallisessa ja rennossa ilmapiirissä! Tarvittaessa saat apua myös koulutehtäviin."
-      },
-      "category": "creative",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": true,
-      "ages": {
-        "min": 7,
-        "max": null,
-        "confirmed": true
-      },
-      "venue": {
-        "en": "Tapiola Library",
-        "fi": "Tapiolan kirjasto"
-      },
-      "address": {
-        "en": "Kulttuuriaukio 2",
-        "fi": "Espoon kulttuurikeskus, Kulttuuriaukio 2"
-      },
-      "languages": [
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://www.espoo.fi/en/events/espooevents:agqfzh3a3e",
-        "fi": "https://www.espoo.fi/fi/events/espooevents:agqfzh3a3e"
-      },
-      "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
-      "image": null,
-      "score": {
-        "value": 90,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "creative",
-            "points": 20
-          },
-          {
-            "key": "knownAge",
-            "points": 15
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "dropIn",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      },
-      "stale": true
-    },
-    {
-      "id": "espooevents:agqfza4zga",
-      "city": "espoo",
-      "date": "2026-12-22",
-      "start": "2026-12-22T15:00:00Z",
-      "end": "2026-12-22T16:30:00Z",
-      "title": {
-        "en": "Espoo Central Athletics School",
-        "fi": "Espoon Keskuksen Yleisurheilukoulu"
-      },
-      "description": {
-        "en": "At the athletics school, students learn skills for different sports through games and exercises.",
-        "fi": "Yleisurheilukoulussa opitaan eri lajien taitoja leikkien ja harjoitteiden kautta."
-      },
-      "category": "creative",
-      "environment": "unknown",
-      "price": {
-        "status": "paid",
-        "text": {
-          "en": "315 € + membership fee 24 € + license fee 34 € + Sibling discount of 30 € is granted to younger siblings.",
-          "fi": "315 € + jäsenmaksu 24 € + Lisenssi 34 € + Sisaralennus 30 € myönnetään nuoremmille sisaruksille."
-        },
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": 10,
-        "max": 12,
-        "confirmed": true
-      },
-      "venue": {
-        "en": "Kannusillanmäki Sports hall / Athletics training area",
-        "fi": "Kannusillanmäen väestösuoja / Yleisurheilun harjoitusalue"
-      },
-      "address": {
-        "en": "Kannusillankatu 4",
-        "fi": "Kannusillankatu 4"
-      },
-      "languages": [
-        "en",
-        "fi"
-      ],
-      "registrationUrl": "https://espoontapiot.fi/espoon-keskuksen-yleisurheilukoulu/",
-      "infoUrls": {
-        "fi": "https://espoontapiot.fi/yleisurheilukoulu-6-12-vuotiaille/",
-        "en": "https://espoontapiot.fi/yleisurheilukoulu-6-12-vuotiaille/"
-      },
-      "sourceUrls": {
-        "en": "https://www.espoo.fi/en/events/espooevents:agqfza4zga",
-        "fi": "https://www.espoo.fi/fi/events/espooevents:agqfza4zga"
-      },
-      "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
-      "image": {
-        "url": "https://tapahtumasyotto.espoo.fi/media/images/3ad8ef4d-90a7-4e57-88f1-c9c9c26d0b0b.jpg",
-        "credit": "Tero Turunen / City of Espoo",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 70,
-        "reasons": [
-          {
-            "key": "pricedOffer",
-            "points": 20
-          },
-          {
-            "key": "creative",
-            "points": 20
-          },
-          {
-            "key": "knownAge",
-            "points": 15
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      },
-      "stale": true
-    },
-    {
-      "id": "hkm:wp-3687",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T15:00:00Z",
-      "end": "2026-12-22T16:00:00Z",
-      "title": {
-        "en": "Guided Tour of the Helsinki Exhibition (in Finnish)",
-        "fi": "Opastettu kierros Helsinki-näyttelyssä"
-      },
-      "description": {
-        "en": "The City Museum’s new main exhibition is a journey of insights and experiences into the history of Helsinki. Come and discover the Helsinki Exhibition on an",
-        "fi": "Kaupunginmuseon uusi päänäyttely on oivallusten ja elämysten matka Helsingin historiaan. Tervetuloa tutustumaan Helsinki-näyttelyyn avoimella opastetulla"
-      },
-      "category": "creative",
-      "environment": "unknown",
-      "price": {
-        "status": "paid",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Helsinki City Museum",
-        "fi": "Helsingin kaupunginmuseo"
-      },
-      "address": {
-        "en": "Aleksanterinkatu 16",
-        "fi": "Aleksanterinkatu 16"
-      },
-      "languages": [
-        "fi",
-        "sv"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {
-        "fi": "https://www.helsinginkaupunginmuseo.fi/tapahtuma/opastettu-kierros-helsinki-nayttelyssa-4/",
-        "sv": "https://www.helsinginkaupunginmuseo.fi/sv/evenemang/guidad-rundtur-i-helsingforsutstallningen/",
-        "en": "https://www.helsinginkaupunginmuseo.fi/en/event/guided-tour-of-the-helsinki-exhibition/"
-      },
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/hkm:wp-3687",
-        "fi": "https://tapahtumat.hel.fi/fi/events/hkm:wp-3687"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": null,
-      "score": {
-        "value": 35,
-        "reasons": [
-          {
-            "key": "creative",
-            "points": 20
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agqmsil3vu",
-      "city": "helsinki",
-      "date": "2026-12-22",
-      "start": "2026-12-22T15:00:00Z",
-      "end": "2026-12-22T17:30:00Z",
-      "title": {
-        "en": "Youth Tuesdays at Kannelmäki library",
-        "fi": "Nuorten Tiistait Kannelmäen kirjastolla"
-      },
-      "description": {
-        "en": "Relaxed time together and learning new things for 14–20-year-olds at Kannelmäki Library every Tuesday.",
-        "fi": "Rentoa yhdessä olemista ja uuden oppimista 14–20-vuotiaille Kannelmäen kirjastossa joka tiistai."
-      },
-      "category": "quiet",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": true,
-      "ages": {
-        "min": 14,
-        "max": 20,
-        "confirmed": true
-      },
-      "venue": {
-        "en": "Kannelmäki Library",
-        "fi": "Kannelmäen kirjasto"
-      },
-      "address": {
-        "en": "Klaneettitie 5",
-        "fi": "Klaneettitie 5"
-      },
-      "languages": [
-        "en",
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agqmsil3vu",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqmsil3vu"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/Nuorten_tiistait_kuva_148_x_105_mm_3_51yRqCD.png",
-        "credit": "Lille Santanen / Helsingin kaupunki / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 75,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "quiet",
-            "points": 15
-          },
-          {
-            "key": "knownAge",
-            "points": 15
-          },
-          {
-            "key": "dropIn",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "espooevents:agqibhb5ru",
-      "city": "espoo",
-      "date": "2026-12-22",
-      "start": "2026-12-22T16:00:00Z",
-      "end": "2026-12-22T18:30:00Z",
-      "title": {
-        "fi": "The Joulukalenteri -juhlanäytös – Screening with Trio Saletti / LISÄNÄYTÖS (LOPPUUNMYYTY)"
-      },
-      "description": {
-        "fi": "The Joulukalenterin alkuperäiset näyttelijät palaavat kulttiklassikon pariin! Legendaarista tv-ohjelmaa juhlitaan joulukuussa Sellosalin juhlanäytöksessä."
-      },
-      "category": "creative",
-      "environment": "unknown",
-      "price": {
-        "status": "paid",
-        "text": {
-          "en": "29,50 € + tilausmaksu (alk. 1,50 € + 0,65% tilauksesta), lippu.fi",
-          "fi": "29,50 € + tilausmaksu (alk. 1,50 € + 0,65% tilauksesta), lippu.fi"
-        },
-        "url": "https://www.lippu.fi/artist/thejoulukalenteri/the-joulukalenteri-juhlanaeytoes-4221630/"
-      },
-      "dropIn": false,
-      "ages": {
-        "min": 7,
-        "max": null,
-        "confirmed": true
-      },
-      "venue": {
-        "en": "Sello Hall",
-        "fi": "Sellosali"
-      },
-      "address": {
-        "en": "Soittoniekanaukio 1 A",
-        "fi": "Soittoniekanaukio 1 A"
-      },
-      "languages": [
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://www.espoo.fi/en/events/espooevents:agqibhb5ru",
-        "fi": "https://www.espoo.fi/fi/events/espooevents:agqibhb5ru"
-      },
-      "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
-      "image": null,
-      "score": {
-        "value": 60,
-        "reasons": [
-          {
-            "key": "pricedOffer",
-            "points": 20
-          },
-          {
-            "key": "creative",
-            "points": 20
-          },
-          {
-            "key": "knownAge",
-            "points": 15
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      },
-      "stale": true
-    },
-    {
-      "id": "espooevents:agqlixvqma",
-      "city": "espoo",
-      "date": "2026-12-22",
-      "start": "2026-12-22T16:00:00Z",
-      "end": "2026-12-22T17:30:00Z",
-      "title": {
-        "en": "Youth Lounge",
-        "fi": "Nuorten Lounge"
-      },
-      "description": {
-        "en": "Activities, gaming, and a place to relax and socialize for children and young people.",
-        "fi": "Yhdessä tekemistä, pelailua ja oleskelua lapsille ja nuorille."
-      },
-      "category": "creative",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Iso Omena Library",
-        "fi": "Ison Omenan kirjasto"
-      },
-      "address": {
-        "en": "Suomenlahdentie 1",
-        "fi": "Suomenlahdentie 1"
-      },
-      "languages": [
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://www.espoo.fi/en/events/espooevents:agqlixvqma",
-        "fi": "https://www.espoo.fi/fi/events/espooevents:agqlixvqma"
-      },
-      "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
-      "image": null,
-      "score": {
-        "value": 65,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "creative",
-            "points": 20
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      },
-      "stale": true
-    },
     {
       "id": "helsinki:agrhrd23ta",
       "city": "helsinki",
@@ -1878,7 +80,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrd23ta"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/joulutonttu_apAqPPQ.jpg",
         "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -1943,7 +145,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfbrp2um"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Mediasis%C3%A4lt%C3%B6_33.jfif",
         "credit": "Jenna Nokkala / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2008,7 +210,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbn6ctzm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 75,
@@ -2075,7 +277,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqa5mfcwy"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/kahvio_linkedevents.jpg",
         "credit": "Leikkipuisto Lampi / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2091,6 +293,81 @@
           {
             "key": "play",
             "points": 25
+          },
+          {
+            "key": "duration",
+            "points": 10
+          },
+          {
+            "key": "knownVenue",
+            "points": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "helsinki:agrfkaf7wa",
+      "city": "helsinki",
+      "date": "2026-12-23",
+      "start": "2026-12-23T08:00:00Z",
+      "end": "2026-12-23T09:30:00Z",
+      "title": {
+        "fi": "Vauva-aamu"
+      },
+      "description": {
+        "fi": "Yhdessäoloa ja ohjattua toimintaa Leikkipuisto Sepän sisätiloissa."
+      },
+      "category": "movement",
+      "environment": "indoor",
+      "price": {
+        "status": "free",
+        "text": {},
+        "url": null
+      },
+      "dropIn": false,
+      "ages": {
+        "min": 0,
+        "max": 1,
+        "confirmed": true
+      },
+      "venue": {
+        "en": "Playground Seppä",
+        "fi": "Leikkipuisto Seppä"
+      },
+      "address": {
+        "en": "Sepänkatu 2",
+        "fi": "Sepänkatu 2"
+      },
+      "languages": [],
+      "registrationUrl": null,
+      "infoUrls": {
+        "fi": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-seppa"
+      },
+      "sourceUrls": {
+        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agrfkaf7wa",
+        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfkaf7wa"
+      },
+      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
+      "image": {
+        "url": "https://api.hel.fi/linkedevents/media/images/baby-84552_1280.jpg",
+        "credit": "PublicDomainPictures / Linked Events (Helsinki, Espoo, Vantaa)",
+        "license": "event_only"
+      },
+      "score": {
+        "value": 90,
+        "reasons": [
+          {
+            "key": "freeSource",
+            "points": 30
+          },
+          {
+            "key": "movement",
+            "points": 30
+          },
+          {
+            "key": "knownAge",
+            "points": 15
           },
           {
             "key": "duration",
@@ -2146,7 +423,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrir7rlxe"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/vauvat_p%C3%A4%C3%A4_alasp%C3%A4in.jpeg",
         "credit": "perhetalo kajuutta / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2221,7 +498,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq3blna"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/porot.jpg",
         "credit": "Lp Mäkitorppa / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2237,81 +514,6 @@
           {
             "key": "movement",
             "points": 30
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agrfkaf7wa",
-      "city": "helsinki",
-      "date": "2026-12-23",
-      "start": "2026-12-23T08:00:00Z",
-      "end": "2026-12-23T09:30:00Z",
-      "title": {
-        "fi": "Vauva-aamu"
-      },
-      "description": {
-        "fi": "Yhdessäoloa ja ohjattua toimintaa Leikkipuisto Sepän sisätiloissa."
-      },
-      "category": "movement",
-      "environment": "indoor",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": 0,
-        "max": 1,
-        "confirmed": true
-      },
-      "venue": {
-        "en": "Playground Seppä",
-        "fi": "Leikkipuisto Seppä"
-      },
-      "address": {
-        "en": "Sepänkatu 2",
-        "fi": "Sepänkatu 2"
-      },
-      "languages": [],
-      "registrationUrl": null,
-      "infoUrls": {
-        "fi": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-seppa"
-      },
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agrfkaf7wa",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfkaf7wa"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/baby-84552_1280.jpg",
-        "credit": "PublicDomainPictures / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 90,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "movement",
-            "points": 30
-          },
-          {
-            "key": "knownAge",
-            "points": 15
           },
           {
             "key": "duration",
@@ -2369,7 +571,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgwc5ea"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Leikkipuisto_Kurranummi_2019_01b_kuva_Jefunne_Gimpel_2.jpg",
         "credit": "- / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2440,7 +642,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbn5zxaq"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/jouluisia_lauluja.jpg",
         "credit": "Canva / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2513,7 +715,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbn774kq"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/joulutonttu_apAqPPQ.jpg",
         "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2585,7 +787,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq7gr3wgi"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Saippuakuplat_unsplash.jpg",
         "credit": "kuvaaja / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2656,7 +858,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agp7t5h4qq"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Askartelu_KCdm3Iv.jpg",
         "credit": "Kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2730,7 +932,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriswzpvi"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Leikkipuisto.jfif",
         "credit": "Leikkipuisto Loru / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2797,7 +999,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqksyado4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/temppurata_jD288ra.jpg",
         "credit": "Leikkipuisto Mellunmäki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2872,7 +1074,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhr4bazu"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/askartelu_29209.jpg",
         "credit": "papunet / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2945,7 +1147,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqepaue74"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 80,
@@ -2971,8 +1173,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqfzma75m",
@@ -3026,7 +1227,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqfzma75m"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/3ad8ef4d-90a7-4e57-88f1-c9c9c26d0b0b.jpg",
         "credit": "Tero Turunen / City of Espoo",
@@ -3056,8 +1257,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqfzhc4n4",
@@ -3110,7 +1310,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqfzhc4n4"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/3ad8ef4d-90a7-4e57-88f1-c9c9c26d0b0b.jpg",
         "credit": "Tero Turunen / City of Espoo",
@@ -3140,8 +1340,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqfyz2gta",
@@ -3195,7 +1394,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqfyz2gta"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/3ad8ef4d-90a7-4e57-88f1-c9c9c26d0b0b.jpg",
         "credit": "Tero Turunen / City of Espoo",
@@ -3225,8 +1424,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agq4v7j73y",
@@ -3271,7 +1469,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq4v7j73y"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Mainoskuva_0dblh7B.PNG",
         "credit": "Helsingin kaupunki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -3344,7 +1542,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgydsdy"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/ttk.jpg",
         "credit": "Jh / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -3423,7 +1621,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqfzrkjdu"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/3ad8ef4d-90a7-4e57-88f1-c9c9c26d0b0b.jpg",
         "credit": "Tero Turunen / City of Espoo",
@@ -3453,8 +1651,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqlixvq4e",
@@ -3501,7 +1698,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqlixvq4e"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 65,
@@ -3523,8 +1720,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agq4wan4lq",
@@ -3569,7 +1765,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq4wan4lq"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/baby-1538342_640.jpg",
         "credit": "Pixabay / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -3646,7 +1842,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgzq3bi"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/alex-pasarelu-S8BW-Wx9G8I-unsplash_cJKQLur.jpg",
         "credit": "A / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -3728,7 +1924,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrhtpcutm"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/1572c75d-bbe9-47ff-8b3d-7fccbca31666.jpg",
         "credit": "Ella Karttunen / City of Espoo",
@@ -3754,8 +1950,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqyfibc5i",
@@ -3803,7 +1998,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqyfibc5i"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 90,
@@ -3829,8 +2024,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqpk77hgm",
@@ -3875,7 +2069,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqpk77hgm"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 90,
@@ -3901,8 +2095,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agrfu7zbbu",
@@ -3954,7 +2147,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrfu7zbbu"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/bf65eaa7-2270-4679-86d4-adff7f4a9c68.jpg",
         "credit": "Museo Kruunu / City of Espoo",
@@ -3984,8 +2177,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agrhtpcv3a",
@@ -4041,7 +2233,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrhtpcv3a"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/1572c75d-bbe9-47ff-8b3d-7fccbca31666.jpg",
         "credit": "Ella Karttunen / City of Espoo",
@@ -4067,8 +2259,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqt5c2doi",
@@ -4121,7 +2312,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqt5c2doi"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 60,
@@ -4143,8 +2334,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agrcw73p2y",
@@ -4199,7 +2389,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrcw73p2y"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/huimaa4_RipTlM6.png",
         "credit": "Jenny Orpana / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -4272,7 +2462,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/hkm:wp-7463"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 30,
@@ -4336,7 +2526,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq36rln5i"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Arabiankielinen_satuhetki.jpg",
         "credit": "Baydaa Abdullah / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -4416,7 +2606,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agpmxd7etm"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/e9ae138c-2aef-4112-a37e-91c3e49ad949.jpg",
         "credit": "Tove Janssonin piirroskuva. / City of Espoo",
@@ -4446,8 +2636,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agpnyly7u4",
@@ -4496,7 +2685,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agpnyly7u4"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 90,
@@ -4522,8 +2711,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agrhrd26n4",
@@ -4566,7 +2754,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrd26n4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/joulutonttu_apAqPPQ.jpg",
         "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -4635,7 +2823,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrgj4yfqe"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Joulu_OpXQxQG.PNG",
         "credit": "Perhetalo Kuutti / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -4704,7 +2892,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfbrp3de"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Mediasis%C3%A4lt%C3%B6_33.jfif",
         "credit": "Jenna Nokkala / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -4769,7 +2957,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbn7qv4e"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 60,
@@ -4843,7 +3031,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrhtpcw5m"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/1572c75d-bbe9-47ff-8b3d-7fccbca31666.jpg",
         "credit": "Ella Karttunen / City of Espoo",
@@ -4869,8 +3057,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agrbqhrn5q",
@@ -4923,7 +3110,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrbqhrn5q"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/f2194b42-eddf-4adf-a780-3ddf8aacf77d.jpg",
         "credit": "Roosa Zenger / City of Espoo",
@@ -4953,8 +3140,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agriq3qnrm",
@@ -4999,7 +3185,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq3qnrm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/porot.jpg",
         "credit": "Lp Mäkitorppa / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -5072,7 +3258,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgnfcma"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Musiikkituokio_jelleke-vanooteghem-unsplash.jpg",
         "credit": "Linked events / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -5145,7 +3331,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbe56nn4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/jouluisia_lauluja.jpg",
         "credit": "Canva / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -5217,7 +3403,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq7gsc22e"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Musiikkituokio_jelleke-vanooteghem-unsplash_qsqamM4.jpg",
         "credit": "Kasko / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -5288,7 +3474,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqgmf5pci"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/taaperot_XlmZiNu.jpg",
         "credit": "Lp Mäkitorppa / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -5366,7 +3552,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriswzqya"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Leikkipuisto.jfif",
         "credit": "Leikkipuisto Loru / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -5440,7 +3626,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrf6t4flm"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 75,
@@ -5462,8 +3648,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agrf55nokm",
@@ -5508,7 +3693,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrf55nokm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/V%C3%A4lip%C3%A4ivien_leffat.jpg",
         "credit": "Niko Sihvonen / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -5581,7 +3766,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrboab6o4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/talviloma_G2rbT61.jpg",
         "credit": "Canva / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -5654,7 +3839,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqfzpu6iq"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 80,
@@ -5680,8 +3865,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqlixvrmm",
@@ -5728,7 +3912,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqlixvrmm"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 65,
@@ -5750,8 +3934,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agrhrd27nu",
@@ -5794,7 +3977,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrd27nu"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/joulutonttu_apAqPPQ.jpg",
         "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -5859,7 +4042,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfbrp3qy"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Mediasis%C3%A4lt%C3%B6_33.jfif",
         "credit": "Jenna Nokkala / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -5937,7 +4120,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrhtpczh4"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/1572c75d-bbe9-47ff-8b3d-7fccbca31666.jpg",
         "credit": "Ella Karttunen / City of Espoo",
@@ -5963,8 +4146,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agriq3znpy",
@@ -6009,7 +4191,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq3znpy"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/porot.jpg",
         "credit": "Lp Mäkitorppa / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6080,7 +4262,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrvbr2a"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/taaperosirkus_selma_95xpHHx.jpeg",
         "credit": "perhetalo kajuutta / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6151,7 +4333,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrf6r4fnq"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/perheaamu_siVzcQt.jpg",
         "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6222,7 +4404,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfjytrjm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 75,
@@ -6287,7 +4469,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrboatsry"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 65,
@@ -6355,7 +4537,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq7groc3i"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Askartelu_unsplash.jpg",
         "credit": "Photo by Иралия Ильясова on Unsplash / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6428,7 +4610,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgtkcea"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Askartelu_unsplash.jpg",
         "credit": "Photo by Иралия Ильясова on Unsplash / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6502,7 +4684,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriswzr4u"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Leikkipuisto.jfif",
         "credit": "Leikkipuisto Loru / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6569,7 +4751,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq2b4jm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Kuutti_musisoi_vauvat_xiWa7Lb.jpg",
         "credit": "Perhetalo Kuutti / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6646,7 +4828,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbn6v34a"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Lumiukko_lukutuokio_WXaKmmB.png",
         "credit": "Canva / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6725,7 +4907,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqt5dl6dy"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 60,
@@ -6747,8 +4929,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agrf6t4f7a",
@@ -6800,7 +4981,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrf6t4f7a"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 75,
@@ -6822,8 +5003,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agrh5m7n6a",
@@ -6875,7 +5055,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrh5m7n6a"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/muumi_vaakakuva_1.jpeg",
         "credit": "Designmuseon säätiö / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6953,7 +5133,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrh5m7ou4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/muumi_vaakakuva_1.jpeg",
         "credit": "Designmuseon säätiö / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -7024,7 +5204,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrf55npn4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/V%C3%A4lip%C3%A4ivien_leffat.jpg",
         "credit": "Niko Sihvonen / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -7097,7 +5277,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agreqyfzdm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 70,
@@ -7171,7 +5351,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrh5m7pj4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/muumi_vaakakuva_1.jpeg",
         "credit": "Designmuseon säätiö / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -7239,7 +5419,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqiyr52em"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 70,
@@ -7261,8 +5441,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqfza4z2u",
@@ -7316,7 +5495,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqfza4z2u"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/3ad8ef4d-90a7-4e57-88f1-c9c9c26d0b0b.jpg",
         "credit": "Tero Turunen / City of Espoo",
@@ -7346,8 +5525,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agqmsil44y",
@@ -7395,7 +5573,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqmsil44y"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Nuorten_tiistait_kuva_148_x_105_mm_3_51yRqCD.png",
         "credit": "Lille Santanen / Helsingin kaupunki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -7472,7 +5650,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqlixvsa4"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 65,
@@ -7494,8 +5672,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agrhrd3al4",
@@ -7538,7 +5715,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrd3al4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/joulutonttu_apAqPPQ.jpg",
         "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -7603,7 +5780,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfbrp4au"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Mediasis%C3%A4lt%C3%B6_33.jfif",
         "credit": "Jenna Nokkala / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -7681,7 +5858,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrhtpc2qe"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/1572c75d-bbe9-47ff-8b3d-7fccbca31666.jpg",
         "credit": "Ella Karttunen / City of Espoo",
@@ -7707,8 +5884,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agq4jpmrmy",
@@ -7753,7 +5929,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agq4jpmrmy"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/83b1be8b-20e1-4ee9-ba95-2961dfafab15.jpg",
         "credit": "Aino Jäälinoja. / City of Espoo",
@@ -7775,8 +5951,82 @@
             "points": 5
           }
         ]
+      }
+    },
+    {
+      "id": "helsinki:agrfkaganm",
+      "city": "helsinki",
+      "date": "2026-12-30",
+      "start": "2026-12-30T08:00:00Z",
+      "end": "2026-12-30T09:30:00Z",
+      "title": {
+        "fi": "Vauva-aamu"
       },
-      "stale": true
+      "description": {
+        "fi": "Yhdessäoloa ja ohjattua toimintaa Leikkipuisto Sepän sisätiloissa."
+      },
+      "category": "movement",
+      "environment": "indoor",
+      "price": {
+        "status": "free",
+        "text": {},
+        "url": null
+      },
+      "dropIn": false,
+      "ages": {
+        "min": 0,
+        "max": 1,
+        "confirmed": true
+      },
+      "venue": {
+        "en": "Playground Seppä",
+        "fi": "Leikkipuisto Seppä"
+      },
+      "address": {
+        "en": "Sepänkatu 2",
+        "fi": "Sepänkatu 2"
+      },
+      "languages": [],
+      "registrationUrl": null,
+      "infoUrls": {
+        "fi": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-seppa"
+      },
+      "sourceUrls": {
+        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agrfkaganm",
+        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfkaganm"
+      },
+      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
+      "image": {
+        "url": "https://api.hel.fi/linkedevents/media/images/baby-84552_1280.jpg",
+        "credit": "PublicDomainPictures / Linked Events (Helsinki, Espoo, Vantaa)",
+        "license": "event_only"
+      },
+      "score": {
+        "value": 90,
+        "reasons": [
+          {
+            "key": "freeSource",
+            "points": 30
+          },
+          {
+            "key": "movement",
+            "points": 30
+          },
+          {
+            "key": "knownAge",
+            "points": 15
+          },
+          {
+            "key": "duration",
+            "points": 10
+          },
+          {
+            "key": "knownVenue",
+            "points": 5
+          }
+        ]
+      }
     },
     {
       "id": "helsinki:agriq4kdpe",
@@ -7821,7 +6071,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq4kdpe"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/porot.jpg",
         "credit": "Lp Mäkitorppa / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -7892,7 +6142,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrwl5sm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/vauvahieronta_mainos.png",
         "credit": "Vauvahierontaa / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -7908,81 +6158,6 @@
           {
             "key": "play",
             "points": 25
-          },
-          {
-            "key": "knownAge",
-            "points": 15
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "helsinki:agrfkaganm",
-      "city": "helsinki",
-      "date": "2026-12-30",
-      "start": "2026-12-30T08:00:00Z",
-      "end": "2026-12-30T09:30:00Z",
-      "title": {
-        "fi": "Vauva-aamu"
-      },
-      "description": {
-        "fi": "Yhdessäoloa ja ohjattua toimintaa Leikkipuisto Sepän sisätiloissa."
-      },
-      "category": "movement",
-      "environment": "indoor",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": 0,
-        "max": 1,
-        "confirmed": true
-      },
-      "venue": {
-        "en": "Playground Seppä",
-        "fi": "Leikkipuisto Seppä"
-      },
-      "address": {
-        "en": "Sepänkatu 2",
-        "fi": "Sepänkatu 2"
-      },
-      "languages": [],
-      "registrationUrl": null,
-      "infoUrls": {
-        "fi": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-seppa"
-      },
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agrfkaganm",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfkaganm"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/baby-84552_1280.jpg",
-        "credit": "PublicDomainPictures / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 90,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "movement",
-            "points": 30
           },
           {
             "key": "knownAge",
@@ -8042,7 +6217,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfjzde7q"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 80,
@@ -8115,7 +6290,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgwc6eu"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Leikkipuisto_Kurranummi_2019_01b_kuva_Jefunne_Gimpel_2.jpg",
         "credit": "- / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -8184,7 +6359,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbobx4ni"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 65,
@@ -8253,7 +6428,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbn775jy"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/joulutonttu_apAqPPQ.jpg",
         "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -8325,7 +6500,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq7gr3xqi"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Saippuakuplat_unsplash.jpg",
         "credit": "kuvaaja / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -8399,7 +6574,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriswzs54"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Leikkipuisto.jfif",
         "credit": "Leikkipuisto Loru / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -8466,7 +6641,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq23grm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/temppurata_jD288ra.jpg",
         "credit": "Leikkipuisto Mellunmäki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -8549,7 +6724,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqt5dqsr4"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 60,
@@ -8571,8 +6746,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agq4uv7xue",
@@ -8617,7 +6791,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq4uv7xue"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/yrjonkadun_uimahalli_tammikuu2026_kuva_katri_lehtola_keksi-2427__High.jpeg",
         "credit": "Katri Lehtola ,  Keksiagency / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -8695,7 +6869,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrf6t4gre"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 75,
@@ -8717,8 +6891,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agrdcha3h4",
@@ -8772,7 +6945,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrdcha3h4"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 70,
@@ -8798,8 +6971,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agrdcg3ikq",
@@ -8852,7 +7024,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrdcg3ikq"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 70,
@@ -8878,8 +7050,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqepaufoi",
@@ -8926,7 +7097,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqepaufoi"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 80,
@@ -8952,8 +7123,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqfzmbbua",
@@ -9007,7 +7177,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqfzmbbua"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/3ad8ef4d-90a7-4e57-88f1-c9c9c26d0b0b.jpg",
         "credit": "Tero Turunen / City of Espoo",
@@ -9037,8 +7207,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqfzhc4zy",
@@ -9091,7 +7260,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqfzhc4zy"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/3ad8ef4d-90a7-4e57-88f1-c9c9c26d0b0b.jpg",
         "credit": "Tero Turunen / City of Espoo",
@@ -9121,8 +7290,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqfyz2he4",
@@ -9176,7 +7344,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqfyz2he4"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/3ad8ef4d-90a7-4e57-88f1-c9c9c26d0b0b.jpg",
         "credit": "Tero Turunen / City of Espoo",
@@ -9206,8 +7374,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:ago7r7t2am",
@@ -9256,7 +7423,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:ago7r7t2am"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Lukukoira_Vappu_le.png",
         "credit": "Marjut Anttila / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -9325,7 +7492,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrd3bla"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/joulutonttu_apAqPPQ.jpg",
         "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -9390,7 +7557,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfbrp4pq"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Mediasis%C3%A4lt%C3%B6_33.jfif",
         "credit": "Jenna Nokkala / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -9468,7 +7635,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrjf4pf7u"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/7fe35fbf-abbb-411a-898b-9551b1016c06.jpg",
         "credit": "Ninni West / City of Espoo",
@@ -9494,8 +7661,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agrhtpc3yi",
@@ -9551,7 +7717,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrhtpc3yi"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/1572c75d-bbe9-47ff-8b3d-7fccbca31666.jpg",
         "credit": "Ella Karttunen / City of Espoo",
@@ -9577,8 +7743,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agriq4wk74",
@@ -9623,7 +7788,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq4wk74"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/porot.jpg",
         "credit": "Lp Mäkitorppa / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -9694,7 +7859,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrxpgmm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/ulkoilla_38516.png",
         "credit": "papunet / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -9765,7 +7930,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfax3esa"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/%C3%84ly__V%C3%A4l%C3%A4ys_LinkedIn_kuva.jpg",
         "credit": ". / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -9836,7 +8001,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrcx7m5dy"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Kuutin_taidepaja_AR8rhlg.jpg",
         "credit": "Perhetalo Kuutti / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -9905,7 +8070,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbocu27y"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/askartelu_29209.jpg",
         "credit": "papunet / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -9978,7 +8143,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbobqgay"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/play-3978841_1280.jpg",
         "credit": "peggychoucair / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -10050,7 +8215,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq7gslkra"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Askartelu_unsplash.jpg",
         "credit": "Photo by Иралия Ильясова on Unsplash / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -10121,7 +8286,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq4v7ka34"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Mainoskuva_0dblh7B.PNG",
         "credit": "Helsingin kaupunki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -10194,7 +8359,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgydtdy"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/ttk.jpg",
         "credit": "Jh / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -10268,7 +8433,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriswzuam"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Leikkipuisto.jfif",
         "credit": "Leikkipuisto Loru / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -10335,7 +8500,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq3muh4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Kuutin_taidepaja_AR8rhlg.jpg",
         "credit": "Perhetalo Kuutti / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -10410,7 +8575,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqgmuzbju"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/soittimet_BghxgKN.2..jpg",
         "credit": "PT Sahrami / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -10481,7 +8646,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrbyg63s4"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/a93a0a5d-5d99-49da-9bcc-1bc45bbc62b1.jpg",
         "credit": "Hupsansaa ry. / City of Espoo",
@@ -10507,8 +8672,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqfzrkjqe",
@@ -10561,7 +8725,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqfzrkjqe"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/3ad8ef4d-90a7-4e57-88f1-c9c9c26d0b0b.jpg",
         "credit": "Tero Turunen / City of Espoo",
@@ -10591,8 +8755,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agqnqjjfku",
@@ -10641,7 +8804,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqnqjjfku"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/HKI_Uusivuosi_22-23_c_Petri_Anttila_E3A3735.jpg",
         "credit": "Petri Anttila / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -10710,7 +8873,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqlixvtja"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 65,
@@ -10732,8 +8895,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agq67tk3nu",
@@ -10785,7 +8947,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq67tk3nu"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/UV_myhelsinki_iQhKWXL.jpg",
         "credit": "Helsingin filharmoninen kuoro / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -10856,7 +9018,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq4wan5ja"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/baby-1538342_640.jpg",
         "credit": "Pixabay / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -10933,7 +9095,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgzq4bi"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/alex-pasarelu-S8BW-Wx9G8I-unsplash_cJKQLur.jpg",
         "credit": "A / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -11008,7 +9170,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agpnyj6hbi"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 90,
@@ -11034,8 +9196,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agrhtpc5qm",
@@ -11091,7 +9252,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrhtpc5qm"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/1572c75d-bbe9-47ff-8b3d-7fccbca31666.jpg",
         "credit": "Ella Karttunen / City of Espoo",
@@ -11117,8 +9278,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqyfibdku",
@@ -11166,7 +9326,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqyfibdku"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 90,
@@ -11192,8 +9352,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqpk77hv4",
@@ -11238,7 +9397,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqpk77hv4"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 90,
@@ -11264,8 +9423,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqt5dxymu",
@@ -11318,7 +9476,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqt5dxymu"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 60,
@@ -11340,8 +9498,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "helsinki:agrdwatmpq",
@@ -11386,7 +9543,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrdwatmpq"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Satutuokio_launataisin_kuva_v4YiUrI.png",
         "credit": "Maarit Hohteri / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -11406,6 +9563,152 @@
           {
             "key": "knownAge",
             "points": 15
+          },
+          {
+            "key": "duration",
+            "points": 10
+          },
+          {
+            "key": "knownVenue",
+            "points": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "espooevents:agrj4imajm",
+      "city": "espoo",
+      "date": "2027-01-02",
+      "start": "2027-01-02T10:00:00Z",
+      "end": "2027-01-02T11:00:00Z",
+      "title": {
+        "en": "Wandering Workshop",
+        "fi": "Harhailutaidepaja"
+      },
+      "description": {
+        "en": "Artist Meiju Niskala, together with her young assistants, invites EMMA visitors to experience art and the museum space from a fresh perspective.",
+        "fi": "Taiteilija Meiju Niskala ja hänen apureinaan toimivat lapset kutsuvat EMMAn kävijöitä katsomaan taidetta ja museotilaa toisin."
+      },
+      "category": "creative",
+      "environment": "unknown",
+      "price": {
+        "status": "paid",
+        "text": {
+          "en": "0-22 €",
+          "fi": "0-22 €"
+        },
+        "url": null
+      },
+      "dropIn": false,
+      "ages": {
+        "min": null,
+        "max": null,
+        "confirmed": false
+      },
+      "venue": {
+        "en": "EMMA - Espoo Museum of Modern Art",
+        "fi": "EMMA - Espoon modernin taiteen museo"
+      },
+      "address": {
+        "en": "Ahertajantie 5",
+        "fi": "Ahertajantie 5"
+      },
+      "languages": [],
+      "registrationUrl": null,
+      "infoUrls": {
+        "fi": "https://emmamuseum.fi/tapahtuma/harhailutaidepaja/",
+        "en": "https://emmamuseum.fi/en/event/wandering-workshop/"
+      },
+      "sourceUrls": {
+        "en": "https://www.espoo.fi/en/events/espooevents:agrj4imajm",
+        "fi": "https://www.espoo.fi/fi/events/espooevents:agrj4imajm"
+      },
+      "source": "City of Espoo",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
+      "image": null,
+      "score": {
+        "value": 55,
+        "reasons": [
+          {
+            "key": "pricedOffer",
+            "points": 20
+          },
+          {
+            "key": "creative",
+            "points": 20
+          },
+          {
+            "key": "duration",
+            "points": 10
+          },
+          {
+            "key": "knownVenue",
+            "points": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "espooevents:agrj4imccq",
+      "city": "espoo",
+      "date": "2027-01-02",
+      "start": "2027-01-02T11:30:00Z",
+      "end": "2027-01-02T12:30:00Z",
+      "title": {
+        "en": "Wandering Workshop",
+        "fi": "Harhailutaidepaja"
+      },
+      "description": {
+        "en": "Artist Meiju Niskala, together with her young assistants, invites EMMA visitors to experience art and the museum space from a fresh perspective.",
+        "fi": "Taiteilija Meiju Niskala ja hänen apureinaan toimivat lapset kutsuvat EMMAn kävijöitä katsomaan taidetta ja museotilaa toisin."
+      },
+      "category": "creative",
+      "environment": "unknown",
+      "price": {
+        "status": "paid",
+        "text": {
+          "en": "0-22 €",
+          "fi": "0-22 €"
+        },
+        "url": null
+      },
+      "dropIn": false,
+      "ages": {
+        "min": null,
+        "max": null,
+        "confirmed": false
+      },
+      "venue": {
+        "en": "EMMA - Espoo Museum of Modern Art",
+        "fi": "EMMA - Espoon modernin taiteen museo"
+      },
+      "address": {
+        "en": "Ahertajantie 5",
+        "fi": "Ahertajantie 5"
+      },
+      "languages": [],
+      "registrationUrl": null,
+      "infoUrls": {
+        "fi": "https://emmamuseum.fi/tapahtuma/harhailutaidepaja/",
+        "en": "https://emmamuseum.fi/en/event/wandering-workshop/"
+      },
+      "sourceUrls": {
+        "en": "https://www.espoo.fi/en/events/espooevents:agrj4imccq",
+        "fi": "https://www.espoo.fi/fi/events/espooevents:agrj4imccq"
+      },
+      "source": "City of Espoo",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
+      "image": null,
+      "score": {
+        "value": 55,
+        "reasons": [
+          {
+            "key": "pricedOffer",
+            "points": 20
+          },
+          {
+            "key": "creative",
+            "points": 20
           },
           {
             "key": "duration",
@@ -11464,7 +9767,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrignhta4"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 55,
@@ -11482,8 +9785,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "hkm:wp-7465",
@@ -11534,7 +9836,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/hkm:wp-7465"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-22T03:42:38.788Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 30,
@@ -11606,7 +9908,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agpmxeebpe"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/e9ae138c-2aef-4112-a37e-91c3e49ad949.jpg",
         "credit": "Tove Janssonin piirroskuva. / City of Espoo",
@@ -11636,8 +9938,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agpnu7lkxm",
@@ -11683,7 +9984,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agpnu7lkxm"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 80,
@@ -11709,8 +10010,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agrgjgkmam",
@@ -11759,7 +10059,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrgjgkmam"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/70306f89-0e8b-409d-b560-f02841efe6fc.jpg",
         "credit": "Johanna Pekkala / City of Espoo",
@@ -11785,8 +10085,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agrhtpc63m",
@@ -11842,7 +10141,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agrhtpc63m"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/1572c75d-bbe9-47ff-8b3d-7fccbca31666.jpg",
         "credit": "Ella Karttunen / City of Espoo",
@@ -11868,8 +10167,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agqt5ddicu",
@@ -11922,7 +10220,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agqt5ddicu"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 60,
@@ -11944,8 +10242,81 @@
             "points": 5
           }
         ]
+      }
+    },
+    {
+      "id": "espooevents:agrj4nxtme",
+      "city": "espoo",
+      "date": "2027-01-03",
+      "start": "2027-01-03T12:00:00Z",
+      "end": "2027-01-03T13:30:00Z",
+      "title": {
+        "fi": "Avoin taidepaja | Kokeile sirkuslajeja – Esinemanipulaatio & jongleeraus"
       },
-      "stale": true
+      "description": {
+        "fi": "Tervetuloa tutustumaan nykysirkukseen! Työpajassa pääset kokeilemaan muun muassa höyhenillä jongleerausta ja erilaisia esinemanipulaation tekniikoita."
+      },
+      "category": "creative",
+      "environment": "unknown",
+      "price": {
+        "status": "paid",
+        "text": {
+          "en": "0-22 €",
+          "fi": "0-22 €"
+        },
+        "url": null
+      },
+      "dropIn": false,
+      "ages": {
+        "min": null,
+        "max": null,
+        "confirmed": false
+      },
+      "venue": {
+        "en": "EMMA - Espoo Museum of Modern Art",
+        "fi": "EMMA - Espoon modernin taiteen museo"
+      },
+      "address": {
+        "en": "Ahertajantie 5",
+        "fi": "Ahertajantie 5"
+      },
+      "languages": [],
+      "registrationUrl": null,
+      "infoUrls": {
+        "fi": "https://emmamuseum.fi/"
+      },
+      "sourceUrls": {
+        "en": "https://www.espoo.fi/en/events/espooevents:agrj4nxtme",
+        "fi": "https://www.espoo.fi/fi/events/espooevents:agrj4nxtme"
+      },
+      "source": "City of Espoo",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
+      "image": {
+        "url": "https://tapahtumasyotto.espoo.fi/media/images/ea406059-fac3-4776-bcee-868e382211fb.jpg",
+        "credit": "© Paula Virta / EMMA / City of Espoo",
+        "license": "event_only"
+      },
+      "score": {
+        "value": 55,
+        "reasons": [
+          {
+            "key": "pricedOffer",
+            "points": 20
+          },
+          {
+            "key": "creative",
+            "points": 20
+          },
+          {
+            "key": "duration",
+            "points": 10
+          },
+          {
+            "key": "knownVenue",
+            "points": 5
+          }
+        ]
+      }
     },
     {
       "id": "espooevents:agpmxeids4",
@@ -11999,7 +10370,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agpmxeids4"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": {
         "url": "https://tapahtumasyotto.espoo.fi/media/images/e9ae138c-2aef-4112-a37e-91c3e49ad949.jpg",
         "credit": "Tove Janssonin piirroskuva. / City of Espoo",
@@ -12029,8 +10400,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     },
     {
       "id": "espooevents:agpnylzara",
@@ -12079,7 +10449,7 @@
         "fi": "https://www.espoo.fi/fi/events/espooevents:agpnylzara"
       },
       "source": "City of Espoo",
-      "checkedAt": "2026-12-21T01:52:16.725Z",
+      "checkedAt": "2026-12-23T03:08:29.079Z",
       "image": null,
       "score": {
         "value": 90,
@@ -12105,8 +10475,7 @@
             "points": 5
           }
         ]
-      },
-      "stale": true
+      }
     }
   ]
 }
