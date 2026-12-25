@@ -1,12 +1,11 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-24T03:01:39.396Z",
+  "generatedAt": "2026-12-25T02:54:56.629Z",
   "week": {
-    "start": "2026-12-24",
+    "start": "2026-12-25",
     "end": "2027-01-04",
     "nextWeekStart": "2026-12-28",
     "days": [
-      "2026-12-24",
       "2026-12-25",
       "2026-12-26",
       "2026-12-27",
@@ -24,245 +23,21 @@
       "id": "espoo",
       "name": "City of Espoo",
       "url": "https://api.espoo.fi/events/v1/",
-      "status": "ok",
+      "status": "failed",
       "checkedAt": "2026-12-24T03:01:39.396Z",
-      "count": 52
+      "error": "fetch failed",
+      "count": 50
     },
     {
       "id": "helsinki",
       "name": "Linked Events (Helsinki, Espoo, Vantaa)",
       "url": "https://api.hel.fi/linkedevents/v1/",
       "status": "ok",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
-      "count": 82
+      "checkedAt": "2026-12-25T02:54:56.629Z",
+      "count": 80
     }
   ],
   "activities": [
-    {
-      "id": "helsinki:agqcgydsdy",
-      "city": "helsinki",
-      "date": "2026-12-24",
-      "start": "2026-12-24T08:00:00Z",
-      "end": "2026-12-24T09:00:00Z",
-      "title": {
-        "fi": "Tänään tavataan- kahvila!"
-      },
-      "description": {
-        "fi": "Tänään tavataan -kahvila on kulttuurien kohtaamispaikka kaikille vauva- ja lapsiperheille. Rentoa yhdessäoloa."
-      },
-      "category": "creative",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Playground Mellunmäki",
-        "fi": "Leikkipuisto Mellunmäki"
-      },
-      "address": {
-        "en": "Pyhätunturintie 2",
-        "fi": "Pyhätunturintie 2"
-      },
-      "languages": [
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {
-        "fi": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-mellunmaki"
-      },
-      "sourceUrls": {
-        "en": "https://tapahtumat.hel.fi/en/events/helsinki:agqcgydsdy",
-        "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgydsdy"
-      },
-      "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
-      "image": {
-        "url": "https://api.hel.fi/linkedevents/media/images/ttk.jpg",
-        "credit": "Jh / Linked Events (Helsinki, Espoo, Vantaa)",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 65,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "creative",
-            "points": 20
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "espooevents:agqfzrkjdu",
-      "city": "espoo",
-      "date": "2026-12-24",
-      "start": "2026-12-24T15:00:00Z",
-      "end": "2026-12-24T16:30:00Z",
-      "title": {
-        "en": "Saunalahti Athletics School",
-        "fi": "Saunalahden Yleisurheilukoulu"
-      },
-      "description": {
-        "en": "At the athletics school, students learn skills for different sports through games and exercises.",
-        "fi": "Yleisurheilukoulussa opitaan eri lajien taitoja leikkien ja harjoitteiden kautta."
-      },
-      "category": "movement",
-      "environment": "unknown",
-      "price": {
-        "status": "paid",
-        "text": {
-          "en": "270 € + membership fee 24 € + license fee 34 € + Sibling discount of 30 € is granted to younger siblings.",
-          "fi": "270 € + jäsenmaksu 24 € + lisenssi 34+ Sisaralennus 30 € myönnetään nuoremmille sisaruksille."
-        },
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": 10,
-        "max": 12,
-        "confirmed": true
-      },
-      "venue": {
-        "fi": "Saunalahden koulun liikuntasali"
-      },
-      "address": {
-        "en": "Brinkinmäentie 1",
-        "fi": "Brinkinmäentie 1"
-      },
-      "languages": [
-        "en",
-        "fi"
-      ],
-      "registrationUrl": "https://espoontapiot.fi/saunalahden-yleisurheilukoulu/",
-      "infoUrls": {
-        "fi": "https://espoontapiot.fi/yleisurheilukoulu-6-12-vuotiaille/",
-        "en": "https://espoontapiot.fi/yleisurheilukoulu-6-12-vuotiaille/"
-      },
-      "sourceUrls": {
-        "en": "https://www.espoo.fi/en/events/espooevents:agqfzrkjdu",
-        "fi": "https://www.espoo.fi/fi/events/espooevents:agqfzrkjdu"
-      },
-      "source": "City of Espoo",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
-      "image": {
-        "url": "https://tapahtumasyotto.espoo.fi/media/images/3ad8ef4d-90a7-4e57-88f1-c9c9c26d0b0b.jpg",
-        "credit": "Tero Turunen / City of Espoo",
-        "license": "event_only"
-      },
-      "score": {
-        "value": 80,
-        "reasons": [
-          {
-            "key": "pricedOffer",
-            "points": 20
-          },
-          {
-            "key": "movement",
-            "points": 30
-          },
-          {
-            "key": "knownAge",
-            "points": 15
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "espooevents:agqlixvq4e",
-      "city": "espoo",
-      "date": "2026-12-24",
-      "start": "2026-12-24T16:00:00Z",
-      "end": "2026-12-24T17:30:00Z",
-      "title": {
-        "en": "Youth Lounge",
-        "fi": "Nuorten Lounge"
-      },
-      "description": {
-        "en": "Activities, gaming, and a place to relax and socialize for children and young people.",
-        "fi": "Yhdessä tekemistä, pelailua ja oleskelua lapsille ja nuorille."
-      },
-      "category": "creative",
-      "environment": "unknown",
-      "price": {
-        "status": "free",
-        "text": {},
-        "url": null
-      },
-      "dropIn": false,
-      "ages": {
-        "min": null,
-        "max": null,
-        "confirmed": false
-      },
-      "venue": {
-        "en": "Iso Omena Library",
-        "fi": "Ison Omenan kirjasto"
-      },
-      "address": {
-        "en": "Suomenlahdentie 1",
-        "fi": "Suomenlahdentie 1"
-      },
-      "languages": [
-        "fi"
-      ],
-      "registrationUrl": null,
-      "infoUrls": {},
-      "sourceUrls": {
-        "en": "https://www.espoo.fi/en/events/espooevents:agqlixvq4e",
-        "fi": "https://www.espoo.fi/fi/events/espooevents:agqlixvq4e"
-      },
-      "source": "City of Espoo",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
-      "image": null,
-      "score": {
-        "value": 65,
-        "reasons": [
-          {
-            "key": "freeSource",
-            "points": 30
-          },
-          {
-            "key": "creative",
-            "points": 20
-          },
-          {
-            "key": "duration",
-            "points": 10
-          },
-          {
-            "key": "knownVenue",
-            "points": 5
-          }
-        ]
-      }
-    },
     {
       "id": "helsinki:agqcgzq3bi",
       "city": "helsinki",
@@ -308,7 +83,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgzq3bi"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/alex-pasarelu-S8BW-Wx9G8I-unsplash_cJKQLur.jpg",
         "credit": "A / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -416,7 +191,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agqyfibc5i",
@@ -490,7 +266,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agqpk77hgm",
@@ -561,7 +338,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agrfu7zbbu",
@@ -643,7 +421,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agrhtpcv3a",
@@ -725,7 +504,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agqt5c2doi",
@@ -800,7 +580,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:agrcw73p2y",
@@ -855,7 +636,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrcw73p2y"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/huimaa4_RipTlM6.png",
         "credit": "Jenny Orpana / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -928,7 +709,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/hkm:wp-7463"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": null,
       "score": {
         "value": 30,
@@ -992,7 +773,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq36rln5i"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Arabiankielinen_satuhetki.jpg",
         "credit": "Baydaa Abdullah / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -1102,7 +883,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agpnyly7u4",
@@ -1177,7 +959,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:agrhrd26n4",
@@ -1220,7 +1003,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrd26n4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/joulutonttu_apAqPPQ.jpg",
         "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -1289,7 +1072,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrgj4yfqe"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Joulu_OpXQxQG.PNG",
         "credit": "Perhetalo Kuutti / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -1358,7 +1141,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfbrp3de"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Mediasis%C3%A4lt%C3%B6_33.jfif",
         "credit": "Jenna Nokkala / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -1423,7 +1206,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbn7qv4e"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": null,
       "score": {
         "value": 60,
@@ -1523,7 +1306,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agrbqhrn5q",
@@ -1606,7 +1390,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:agriq3qnrm",
@@ -1651,7 +1436,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq3qnrm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/porot.jpg",
         "credit": "Lp Mäkitorppa / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -1724,7 +1509,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgnfcma"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Musiikkituokio_jelleke-vanooteghem-unsplash.jpg",
         "credit": "Linked events / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -1797,7 +1582,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbe56nn4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/jouluisia_lauluja.jpg",
         "credit": "Canva / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -1869,7 +1654,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq7gsc22e"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Musiikkituokio_jelleke-vanooteghem-unsplash_qsqamM4.jpg",
         "credit": "Kasko / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -1940,7 +1725,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqgmf5pci"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/taaperot_XlmZiNu.jpg",
         "credit": "Lp Mäkitorppa / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2018,7 +1803,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriswzqya"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Leikkipuisto.jfif",
         "credit": "Leikkipuisto Loru / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2114,7 +1899,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:agrf55nokm",
@@ -2159,7 +1945,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrf55nokm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/V%C3%A4lip%C3%A4ivien_leffat.jpg",
         "credit": "Niko Sihvonen / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2232,7 +2018,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrboab6o4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/talviloma_G2rbT61.jpg",
         "credit": "Canva / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2331,7 +2117,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agqlixvrmm",
@@ -2400,7 +2187,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:agrhrd27nu",
@@ -2443,7 +2231,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrd27nu"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/joulutonttu_apAqPPQ.jpg",
         "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2508,7 +2296,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfbrp3qy"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Mediasis%C3%A4lt%C3%B6_33.jfif",
         "credit": "Jenna Nokkala / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2612,7 +2400,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:agriq3znpy",
@@ -2657,7 +2446,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq3znpy"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/porot.jpg",
         "credit": "Lp Mäkitorppa / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2728,7 +2517,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrvbr2a"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/taaperosirkus_selma_95xpHHx.jpeg",
         "credit": "perhetalo kajuutta / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2799,7 +2588,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrf6r4fnq"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/perheaamu_siVzcQt.jpg",
         "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -2870,7 +2659,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfjytrjm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": null,
       "score": {
         "value": 75,
@@ -2935,7 +2724,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrboatsry"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": null,
       "score": {
         "value": 65,
@@ -3003,7 +2792,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq7groc3i"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Askartelu_unsplash.jpg",
         "credit": "Photo by Иралия Ильясова on Unsplash / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -3076,7 +2865,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgtkcea"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Askartelu_unsplash.jpg",
         "credit": "Photo by Иралия Ильясова on Unsplash / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -3150,7 +2939,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriswzr4u"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Leikkipuisto.jfif",
         "credit": "Leikkipuisto Loru / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -3217,7 +3006,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq2b4jm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Kuutti_musisoi_vauvat_xiWa7Lb.jpg",
         "credit": "Perhetalo Kuutti / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -3294,7 +3083,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbn6v34a"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Lumiukko_lukutuokio_WXaKmmB.png",
         "credit": "Canva / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -3395,7 +3184,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agrf6t4f7a",
@@ -3469,7 +3259,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:agrh5m7n6a",
@@ -3521,7 +3312,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrh5m7n6a"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/muumi_vaakakuva_1.jpeg",
         "credit": "Designmuseon säätiö / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -3599,7 +3390,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrh5m7ou4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/muumi_vaakakuva_1.jpeg",
         "credit": "Designmuseon säätiö / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -3670,7 +3461,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrf55npn4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/V%C3%A4lip%C3%A4ivien_leffat.jpg",
         "credit": "Niko Sihvonen / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -3743,7 +3534,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agreqyfzdm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": null,
       "score": {
         "value": 70,
@@ -3817,7 +3608,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrh5m7pj4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/muumi_vaakakuva_1.jpeg",
         "credit": "Designmuseon säätiö / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -3907,7 +3698,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agqfza4z2u",
@@ -3991,7 +3783,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:agqmsil44y",
@@ -4039,7 +3832,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqmsil44y"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Nuorten_tiistait_kuva_148_x_105_mm_3_51yRqCD.png",
         "credit": "Lille Santanen / Helsingin kaupunki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -4138,7 +3931,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:agrhrd3al4",
@@ -4181,7 +3975,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrd3al4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/joulutonttu_apAqPPQ.jpg",
         "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -4246,7 +4040,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfbrp4au"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Mediasis%C3%A4lt%C3%B6_33.jfif",
         "credit": "Jenna Nokkala / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -4350,7 +4144,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agq4jpmrmy",
@@ -4417,7 +4212,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:agrfkaganm",
@@ -4462,7 +4258,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfkaganm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/baby-84552_1280.jpg",
         "credit": "PublicDomainPictures / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -4537,7 +4333,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq4kdpe"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/porot.jpg",
         "credit": "Lp Mäkitorppa / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -4608,7 +4404,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrwl5sm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/vauvahieronta_mainos.png",
         "credit": "Vauvahierontaa / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -4683,7 +4479,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfjzde7q"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": null,
       "score": {
         "value": 80,
@@ -4756,7 +4552,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgwc6eu"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Leikkipuisto_Kurranummi_2019_01b_kuva_Jefunne_Gimpel_2.jpg",
         "credit": "- / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -4825,7 +4621,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbobx4ni"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": null,
       "score": {
         "value": 65,
@@ -4894,7 +4690,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbn775jy"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/joulutonttu_apAqPPQ.jpg",
         "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -4966,7 +4762,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq7gr3xqi"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Saippuakuplat_unsplash.jpg",
         "credit": "kuvaaja / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -5040,7 +4836,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriswzs54"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Leikkipuisto.jfif",
         "credit": "Leikkipuisto Loru / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -5107,7 +4903,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq23grm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/temppurata_jD288ra.jpg",
         "credit": "Leikkipuisto Mellunmäki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -5212,7 +5008,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:agq4uv7xue",
@@ -5257,7 +5054,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq4uv7xue"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/yrjonkadun_uimahalli_tammikuu2026_kuva_katri_lehtola_keksi-2427__High.jpeg",
         "credit": "Katri Lehtola ,  Keksiagency / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -5357,7 +5154,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agrdcha3h4",
@@ -5437,7 +5235,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agrdcg3ikq",
@@ -5516,7 +5315,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agqepaufoi",
@@ -5589,7 +5389,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agqfzmbbua",
@@ -5673,7 +5474,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agqfzhc4zy",
@@ -5756,7 +5558,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agqfyz2he4",
@@ -5840,7 +5643,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:ago7r7t2am",
@@ -5889,7 +5693,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:ago7r7t2am"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Lukukoira_Vappu_le.png",
         "credit": "Marjut Anttila / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -5958,7 +5762,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrd3bla"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/joulutonttu_apAqPPQ.jpg",
         "credit": "kuvapankki / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6023,7 +5827,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfbrp4pq"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Mediasis%C3%A4lt%C3%B6_33.jfif",
         "credit": "Jenna Nokkala / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6127,7 +5931,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agrhtpc3yi",
@@ -6209,7 +6014,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:agriq4wk74",
@@ -6254,7 +6060,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq4wk74"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/porot.jpg",
         "credit": "Lp Mäkitorppa / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6325,7 +6131,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrhrxpgmm"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/ulkoilla_38516.png",
         "credit": "papunet / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6396,7 +6202,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrfax3esa"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/%C3%84ly__V%C3%A4l%C3%A4ys_LinkedIn_kuva.jpg",
         "credit": ". / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6467,7 +6273,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrcx7m5dy"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Kuutin_taidepaja_AR8rhlg.jpg",
         "credit": "Perhetalo Kuutti / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6536,7 +6342,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbocu27y"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/askartelu_29209.jpg",
         "credit": "papunet / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6609,7 +6415,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrbobqgay"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/play-3978841_1280.jpg",
         "credit": "peggychoucair / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6681,7 +6487,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq7gslkra"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Askartelu_unsplash.jpg",
         "credit": "Photo by Иралия Ильясова on Unsplash / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6754,7 +6560,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgydtdy"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/ttk.jpg",
         "credit": "Jh / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6828,7 +6634,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriswzuam"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Leikkipuisto.jfif",
         "credit": "Leikkipuisto Loru / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6895,7 +6701,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agriq3muh4"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Kuutin_taidepaja_AR8rhlg.jpg",
         "credit": "Perhetalo Kuutti / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -6970,7 +6776,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqgmuzbju"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/soittimet_BghxgKN.2..jpg",
         "credit": "PT Sahrami / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -7067,7 +6873,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agqfzrkjqe",
@@ -7150,7 +6957,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:agqnqjjfku",
@@ -7199,7 +7007,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqnqjjfku"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/HKI_Uusivuosi_22-23_c_Petri_Anttila_E3A3735.jpg",
         "credit": "Petri Anttila / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -7290,7 +7098,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:agq67tk3nu",
@@ -7342,7 +7151,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agq67tk3nu"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/UV_myhelsinki_iQhKWXL.jpg",
         "credit": "Helsingin filharmoninen kuoro / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -7415,7 +7224,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agqcgzq4bi"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/alex-pasarelu-S8BW-Wx9G8I-unsplash_cJKQLur.jpg",
         "credit": "A / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -7516,7 +7325,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agrhtpc5qm",
@@ -7598,7 +7408,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agqyfibdku",
@@ -7672,7 +7483,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agqpk77hv4",
@@ -7743,7 +7555,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agqt5dxymu",
@@ -7818,7 +7631,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "helsinki:agrdwatmpq",
@@ -7863,7 +7677,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/helsinki:agrdwatmpq"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": {
         "url": "https://api.hel.fi/linkedevents/media/images/Satutuokio_launataisin_kuva_v4YiUrI.png",
         "credit": "Maarit Hohteri / Linked Events (Helsinki, Espoo, Vantaa)",
@@ -7966,7 +7780,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agrj4imccq",
@@ -8039,7 +7854,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agrignhta4",
@@ -8105,7 +7921,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "hkm:wp-7465",
@@ -8156,7 +7973,7 @@
         "fi": "https://tapahtumat.hel.fi/fi/events/hkm:wp-7465"
       },
       "source": "Linked Events (Helsinki, Espoo, Vantaa)",
-      "checkedAt": "2026-12-24T03:01:39.396Z",
+      "checkedAt": "2026-12-25T02:54:56.629Z",
       "image": null,
       "score": {
         "value": 30,
@@ -8258,7 +8075,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agpnu7lkxm",
@@ -8330,7 +8148,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agrgjgkmam",
@@ -8405,7 +8224,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agrhtpc63m",
@@ -8487,7 +8307,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agqt5ddicu",
@@ -8562,7 +8383,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agrj4nxtme",
@@ -8636,7 +8458,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agpmxeids4",
@@ -8720,7 +8543,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     },
     {
       "id": "espooevents:agpnylzara",
@@ -8795,7 +8619,8 @@
             "points": 5
           }
         ]
-      }
+      },
+      "stale": true
     }
   ]
 }
