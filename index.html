@@ -188,10 +188,10 @@
     .dislike[aria-pressed="true"] svg { fill:currentColor; }
     .card.disliked { opacity:.6; }
     .card.disliked:hover { opacity:1; }
-    :is(.disliked-section, .finished-section) { margin-top:24px; border-top:1px solid var(--line); padding-top:6px; }
-    :is(.disliked-section, .finished-section) > summary { cursor:pointer; padding:10px 0; font-size:14px; font-weight:600; color:var(--muted); }
-    :is(.disliked-section, .finished-section) > summary:hover { color:var(--ink); }
-    :is(.disliked-section, .finished-section) .cards { margin-top:6px; }
+    :is(.disliked-section, .finished-section, .ongoing-section) { margin-top:24px; border-top:1px solid var(--line); padding-top:6px; }
+    :is(.disliked-section, .finished-section, .ongoing-section) > summary { cursor:pointer; padding:10px 0; font-size:14px; font-weight:600; color:var(--muted); }
+    :is(.disliked-section, .finished-section, .ongoing-section) > summary:hover { color:var(--ink); }
+    :is(.disliked-section, .finished-section, .ongoing-section) .cards { margin-top:6px; }
     .save { width:36px; height:36px; margin:-6px -8px -6px 0; display:grid; place-items:center; border:0; border-radius:999px; background:transparent; color:var(--muted); padding:0; }
     .save:hover { background:var(--raised); color:var(--ink); }
     .save[aria-pressed="true"] { color:var(--star); }
@@ -201,6 +201,7 @@
     .card-body { padding:16px 18px 14px; }
     .card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
     .time { font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; }
+    .time.uncertain { font-size:12px; font-weight:400; color:var(--muted); white-space:nowrap; }
     .time small { font-weight:500; color:var(--muted); font-size:12px; margin-left:4px; }
     .stars { position:relative; display:inline-block; font-size:16px; line-height:1; letter-spacing:1px; color:var(--star-off); white-space:nowrap; }
     .stars span { position:absolute; inset:0 auto 0 0; overflow:hidden; color:var(--star); }
@@ -408,6 +409,7 @@
   <noscript><p class="wrap">JavaScript is needed to display the calendar. / Kalenteri tarvitsee JavaScriptin.</p></noscript>
 
   <script type="module">
+    import { occurrences, usualHours } from './scripts/occurrences.mjs';
     const brand = document.querySelector('.brand');
     function driveBrandCar() {
       brand.classList.remove('brand-driving');
@@ -426,7 +428,7 @@
     const copy = {
       en: {
         games:'Games', science:'Science', stage:'Stage & film', music:'Music', nature:'Nature', festival:'Celebrations', social:'Family groups', exhibition:'Museums & exhibitions', other:'Other',
-        setting:'Setting', anywhere:'Any setting', mixed:'Indoor & outdoor', advice:'Recommended', estimated:'Estimated', translated:'Translated title', ongoing:'Check opening hours',
+        setting:'Setting', anywhere:'Any setting', mixed:'Indoor & outdoor', advice:'Recommended', estimated:'Estimated', translated:'Translated title', ongoing:'Time unknown', ongoingGroup:'Exhibitions & other activities without a fixed time ({n})', regularHours:'Usual hours', checkHours:'Check the venue for opening days and holiday hours.',
         child:'Child', adult:'Adult', family:'Family ticket', deadline:'Register by', required:'Registration required', full:'Fully booked', queue:'Waiting list', guardian:'With an adult', libraryCard:'Library card required', materials:'Materials fee', childrenFree:'Children free', weatherNote:'Precipitation forecast. Check outdoor arrangements.',
         skip:'Skip to activities', brand:'ESPOO · HELSINKI · VANTAA', heading:'Things to do with little ones', loading:'Loading activities...', languageLabel:'Language',
         toDay:'Switch to day mode', toDark:'Switch to dark mode', today:'Today', nextWeek:'Next week', days:'Days',
@@ -474,7 +476,7 @@
       },
       fi: {
         games:'Pelit', science:'Tiede', stage:'Esitykset ja elokuvat', music:'Musiikki', nature:'Luonto', festival:'Juhlat', social:'Perheryhmät', exhibition:'Museot ja näyttelyt', other:'Muu',
-        setting:'Ympäristö', anywhere:'Kaikki ympäristöt', mixed:'Sisällä ja ulkona', advice:'Suositus', estimated:'Arvio', translated:'Käännetty nimi', ongoing:'Tarkista aukioloajat',
+        setting:'Ympäristö', anywhere:'Kaikki ympäristöt', mixed:'Sisällä ja ulkona', advice:'Suositus', estimated:'Arvio', translated:'Käännetty nimi', ongoing:'Aika avoin', ongoingGroup:'Näyttelyt ja muu toiminta ilman tarkkaa aikaa ({n})', regularHours:'Yleensä', checkHours:'Tarkista käyntipäivät ja poikkeavat aukioloajat järjestäjältä.',
         child:'Lapsi', adult:'Aikuinen', family:'Perhelippu', deadline:'Ilmoittaudu viimeistään', required:'Ilmoittautuminen vaaditaan', full:'Täynnä', queue:'Jonotuslista', guardian:'Aikuisen kanssa', libraryCard:'Kirjastokortti tarvitaan', materials:'Materiaalimaksu', childrenFree:'Lapsille maksuton', weatherNote:'Sadetta ennusteessa. Tarkista ulkotapahtuman järjestelyt.',
         skip:'Siirry tapahtumiin', brand:'ESPOO · HELSINKI · VANTAA', heading:'Tekemistä pienten kanssa', loading:'Ladataan tapahtumia...', languageLabel:'Kieli',
         toDay:'Vaihda vaaleaan tilaan', toDark:'Vaihda tummaan tilaan', today:'Tänään', nextWeek:'Ensi viikko', days:'Päivät',
@@ -825,7 +827,7 @@
       const start = calendarTime(activity.start);
       const lines = [
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Leikki//Activities//EN', 'BEGIN:VEVENT',
-        `UID:${calendarText(activity.id)}-${start}@leikki.info`,
+        `UID:${calendarText(activity.sourceId)}-${start}@leikki.info`,
         `DTSTAMP:${calendarTime(data.generatedAt)}`, `DTSTART:${start}`,
         `SUMMARY:${calendarText(text(activity.title))}`,
         `LOCATION:${calendarText(calendarLocation(activity))}`
@@ -850,6 +852,7 @@
     }
 
     function card(a) {
+      const hours = a.multiDay && !holidayName(a.date) ? usualHours(a) : '';
       const sameDayEnd = a.end && formatISO(new Date(a.end)) === a.date;
       const hm = v => format(v, { hour:'2-digit', minute:'2-digit' });
       const minutes = !a.multiDay && sameDayEnd ? Math.round((new Date(a.end) - new Date(a.start)) / 60000) : 0;
@@ -870,7 +873,7 @@
       const isSaved = bookmarks.has(a.id), isDisliked = dislikes.has(a.id);
       const extra = a.registrationUrl ? link(a.registrationUrl, t('register')) : pr.url ? link(pr.url, t('tickets')) : '';
       return `<article class="card ${pr.status === 'free' ? 'free' : pr.status === 'paid' ? 'paid' : ''}${isSaved ? ' saved' : ''}${isDisliked ? ' disliked' : ''}"${url ? ` data-url="${escape(url)}"` : ''}>${photo}<div class="card-body">
-        <div class="card-top"><span class="time">${a.multiDay ? escape(t('ongoing')) : escape(hm(a.start))}${!a.multiDay && sameDayEnd ? ` – ${escape(hm(a.end))}` : ''}${duration ? `<small>${escape(duration)}</small>` : ''}</span><span class="card-actions">${stars(a.score.value)}<button type="button" class="dislike" data-dislike="${escape(a.id)}" aria-pressed="${isDisliked}" aria-label="${escape(t(isDisliked ? 'undislike' : 'dislike'))}" title="${escape(t(isDisliked ? 'undislike' : 'dislike'))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V3H7.5a2 2 0 0 0-2 1.6l-1.4 7A2 2 0 0 0 6 14h4.5l-1 4.4A2 2 0 0 0 11.4 21L17 14z"/><path d="M17 3h3v11h-3"/></svg></button><button type="button" class="save" data-save="${escape(a.id)}" aria-pressed="${isSaved}" aria-label="${escape(t(isSaved ? 'unsave' : 'save'))}" title="${escape(t(isSaved ? 'unsave' : 'save'))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></span></div>
+        <div class="card-top"><span class="time${a.multiDay ? ' uncertain' : ''}">${a.multiDay ? escape(hours ? '≈ '+hours : t('ongoing')) : escape(hm(a.start))}${!a.multiDay && sameDayEnd ? ` – ${escape(hm(a.end))}` : ''}${duration ? `<small>${escape(duration)}</small>` : ''}</span><span class="card-actions">${stars(a.score.value)}<button type="button" class="dislike" data-dislike="${escape(a.id)}" aria-pressed="${isDisliked}" aria-label="${escape(t(isDisliked ? 'undislike' : 'dislike'))}" title="${escape(t(isDisliked ? 'undislike' : 'dislike'))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V3H7.5a2 2 0 0 0-2 1.6l-1.4 7A2 2 0 0 0 6 14h4.5l-1 4.4A2 2 0 0 0 11.4 21L17 14z"/><path d="M17 3h3v11h-3"/></svg></button><button type="button" class="save" data-save="${escape(a.id)}" aria-pressed="${isSaved}" aria-label="${escape(t(isSaved ? 'unsave' : 'save'))}" title="${escape(t(isSaved ? 'unsave' : 'save'))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></span></div>
         <div class="card-title"><h3 lang="${titleLang}">${url ? link(url, label) : escape(label)}</h3><button type="button" class="add-calendar" ${a.multiDay ? "hidden" : ""} data-calendar-event="${escape(a.id)}" aria-label="${escape(t('addToCalendar'))}" title="${escape(t('addToCalendar'))}">${icon('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/>')}</button></div>${translated ? `<small class="orig-note">${escape(t('translated'))} · ${escape(a.title.fi)}</small>` : language !== titleLang ? `<small class="orig-note">${escape(t('finnishText'))}</small>` : ''}
         <p class="venue">${escape(text(a.venue))}</p>${address ? `<p class="address">${escape(address)} <button type="button" class="copy-address" data-copy-address="${escape(address)}" aria-label="${escape(t('copyAddress'))}" title="${escape(t('copyAddress'))}">
           ${icon('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>', ' data-copy-icon="idle"')}
@@ -882,7 +885,7 @@
         ${a.deadline ? `<p>${escape(t('deadline'))} ${escape(a.deadline)}</p>` : ''}
         ${(a.conditions || []).length ? `<p>${a.conditions.map(k=>escape(t(k))).join(' · ')}</p>` : ''}
         ${['outdoor','mixed'].includes(a.environment) && weatherByDate.get(a.date)?.code>=51 ? `<p>${escape(t('weatherNote'))}</p>` : ''}
-        <details><summary>${escape(t('moreInfo'))}</summary>${text(a.practical) && text(a.practical)!==description ? `<p>${escape(text(a.practical))}</p>` : ''}${description ? `<p lang="${descLang}">${escape(description)}</p>` : ''}<p>${escape(t('language'))}: ${escape(a.languages.length ? a.languages.join(', ').toUpperCase() : t('notGiven'))}${pr.status === 'paid' && priceText ? `<br>${escape(t('priceLabel'))}: ${escape(priceText)}` : ''}</p></details>
+        <details><summary>${escape(t('moreInfo'))}</summary>${a.multiDay ? `<p>${hours ? escape(t('regularHours')+' '+hours)+'. ' : ''}${escape(t('checkHours'))}</p>` : ''}${text(a.practical) && text(a.practical)!==description ? `<p>${escape(text(a.practical))}</p>` : ''}${description ? `<p lang="${descLang}">${escape(description)}</p>` : ''}<p>${escape(t('language'))}: ${escape(a.languages.length ? a.languages.join(', ').toUpperCase() : t('notGiven'))}${pr.status === 'paid' && priceText ? `<br>${escape(t('priceLabel'))}: ${escape(priceText)}` : ''}</p></details>
         <details><summary>${escape(t('whyRating'))}</summary><ul>${a.score.reasons.map(r => `<li>+${r.points}: ${escape(t(r.key))}</li>`).join('')}</ul><p>${escape(t('ratingNote'))}</p></details>
         ${extra ? `<div class="card-footer">${extra}</div>` : ''}
       </div></article>`;
@@ -900,7 +903,7 @@
         && (price === 'all' || (a.price?.status ?? 'free') === price)
         && (setting === 'all' || a.environment === setting)
         && (ignoreCategory || category === 'all' || (a.tags || [a.category]).includes(category))
-        && (ignoreTime || a.multiDay || times.size === 0 || times.has(slotOf(a)))
+        && (ignoreTime || times.size === 0 || (!a.multiDay && times.has(slotOf(a))))
         && (ages.size === 0 || [...ages].some(key => key === '10+'
           ? (a.ages.min === null || a.ages.min < 16) && (a.ages.max === null || a.ages.max >= 10)
           : (a.ages.min === null || a.ages.min <= +key) && (a.ages.max === null || a.ages.max >= +key)));
@@ -932,7 +935,7 @@
       </section>`;
     }
 
-    let visibleDays = [], dislikedOpen = false, finishedOpen = false, endTimer;
+    let visibleDays = [], ongoingOpen = false, dislikedOpen = false, finishedOpen = false, endTimer;
     function render() { renderView(); syncDropdowns(); }
     function renderView() {
       if (!data) {
@@ -1000,7 +1003,7 @@
       const dayAnyTime = selectedActivities.filter(a => !dislikes.has(a.id) && matchesFilters(a, { ignoreTime:true }));
       get('times').setAttribute('aria-label', t('timeOfDay'));
       get('times').innerHTML = slots.map(s => {
-        const count = dayAnyTime.filter(a => a.multiDay || slotOf(a) === s).length;
+        const count = dayAnyTime.filter(a => !a.multiDay && slotOf(a) === s).length;
         return `<button type="button" class="time-chip${count ? '' : ' zero'}" data-time="${s}" aria-pressed="${times.has(s)}" title="${escape(t(s) + ': ' + t(s + 'Hours'))}">${timeIcons[s]}<span class="lbl">${escape(t(s))}</span><span class="n">${count}</span></button>`;
       }).join('');
       get('category').innerHTML = categories.map(c => {
@@ -1021,6 +1024,8 @@
       const all = filtered.filter(a => a.date === selectedDate)
         .sort((x, y) => (bookmarks.has(y.id) - bookmarks.has(x.id)) || (get('sort').value === 'score' ? Number(x.conditions?.includes('full') || false) - Number(y.conditions?.includes('full') || false) || y.score.value - x.score.value : 0) || x.start.localeCompare(y.start));
       const day = all.filter(a => !dislikes.has(a.id)), hidden = all.filter(a => dislikes.has(a.id));
+      const main = day.filter(a => !a.multiDay || bookmarks.has(a.id));
+      const ongoing = day.filter(a => a.multiDay && !bookmarks.has(a.id));
       const finishedToday = selectedDate === todayISO ? finished.filter(a => matchesFilters(a)) : [];
       const finishedDay = finishedToday.filter(a => !dislikes.has(a.id))
         .sort((x, y) => Date.parse(y.end) - Date.parse(x.end));
@@ -1031,8 +1036,9 @@
       const prev = visibleDays[idx - 1], next = visibleDays[idx + 1];
       const selectedHoliday = holidayName(selectedDate);
       get('results').innerHTML = `<div class="day-heading"><h2>${escape(format(noon(selectedDate),{weekday:'long',day:'numeric',month:'long'}))}${selectedHoliday ? `<span class="holiday-name">${escape(selectedHoliday)}</span>` : ''}</h2><div id="day-weather">${weatherCard(selectedDate)}</div><span class="meta">${day.length} ${escape(t(day.length === 1 ? 'activity' : 'activities'))}</span></div>`
-        + (day.length ? `<div class="cards">${day.map(card).join('')}</div>`
+        + (day.length ? (main.length ? `<div class="cards">${main.map(card).join('')}</div>` : '')
           : `<div class="empty"><p>${escape(t(emptyMessage))}</p>${anyThatDay && n ? `<button type="button" class="btn" data-reset>${escape(t('reset'))}</button>` : ''}</div>`)
+        + (ongoing.length ? `<details class="ongoing-section"${ongoingOpen || !main.length ? ' open' : ''}><summary>${escape(t('ongoingGroup', ongoing.length))}</summary><div class="cards">${ongoing.map(card).join('')}</div></details>` : '')
         + (dislikedDay.length ? `<details class="disliked-section"${dislikedOpen ? ' open' : ''}><summary>${escape(t('dislikedSection', dislikedDay.length))}</summary><div class="cards">${dislikedDay.map(card).join('')}</div></details>` : '')
         + (finishedDay.length ? `<details class="finished-section"${finishedOpen ? ' open' : ''}><summary>${escape(t('finishedSection', finishedDay.length))}</summary><div class="cards">${finishedDay.map(card).join('')}</div></details>` : '')
         + `<nav class="pager" aria-label="${escape(t('days'))}">${prev ? `<button type="button" class="btn" data-go="${prev}">← ${escape(format(noon(prev),{weekday:'short',day:'numeric',month:'numeric'}))}</button>` : '<span></span>'}${next ? `<button type="button" class="btn" data-go="${next}">${escape(format(noon(next),{weekday:'short',day:'numeric',month:'numeric'}))} →</button>` : ''}</nav>`;
@@ -1041,6 +1047,7 @@
 
     function selectDay(date, { focus = false } = {}) {
       if (!date || date === selectedDate) return;
+      ongoingOpen = false;
       selectedDate = date;
       try { history.replaceState(null, '', '#' + date); } catch {}
       render();
@@ -1059,10 +1066,11 @@
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const payload = await response.json();
         if (payload.schemaVersion !== 3 || payload.week?.days?.length < 8 || payload.week.days.length > 14 || !Array.isArray(payload.activities)) throw new Error('Invalid snapshot');
-        data = {...payload, activities:payload.activities.flatMap(a =>
-          (a.dates || [a.date]).map(date=>({...a,date,multiDay:a.longEvent || a.dates?.length>1 || formatISO(new Date(a.start))!==date}))) };
         const hash = location.hash.slice(1);
-        if (/^\d{4}-\d{2}-\d{2}$/.test(hash)) selectedDate = hash;
+        if (payload.week.days.includes(hash)) selectedDate = hash;
+        data = {...payload, activities:occurrences(payload.activities, [bookmarks, dislikes], selectedDate, formatISO(new Date()))};
+        saveBookmarks();
+        saveDislikes();
       } catch { loadFailed = true; }
       render();
     }
@@ -1143,7 +1151,10 @@
       const save = e.target.closest('[data-save]');
       if (save) {
         const id = save.dataset.save;
-        bookmarks.has(id) ? bookmarks.delete(id) : bookmarks.add(id);
+        if (bookmarks.has(id)) {
+          bookmarks.delete(id);
+          if (data.activities.some(a => a.id === id && a.multiDay)) ongoingOpen = true;
+        } else bookmarks.add(id);
         if (bookmarks.has(id) && dislikes.delete(id)) saveDislikes();
         saveBookmarks(); render();
         return [...get('results').querySelectorAll('[data-save]')].find(b => b.dataset.save === id)?.focus({ preventScroll:true });
@@ -1153,6 +1164,7 @@
       window.open(c.dataset.url, '_blank', 'noopener,noreferrer');
     });
     get('results').addEventListener('toggle', e => {
+      if (e.target.matches('.ongoing-section')) ongoingOpen = e.target.open;
       if (e.target.matches('.disliked-section')) dislikedOpen = e.target.open;
       if (e.target.matches('.finished-section')) finishedOpen = e.target.open;
     }, true);
