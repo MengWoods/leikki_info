@@ -39,3 +39,25 @@ test('only unambiguous weekday hours qualify as estimates', () => {
   assert.equal(hours('Ti 10–12, ti 13–17'),'');
   assert.equal(hours('Klo 10-15'),'');
 });
+
+test('same-day duplicate publications share one card and retain the saved copy', () => {
+  const first = {...exhibition, longEvent:false, dates:[dates[0]], start:'2027-01-05T10:00:00Z',
+    end:'2027-01-05T11:00:00Z', address:{fi:'Ahertajantie 5'}, description:{fi:'Perheiden työpaja'}};
+  const second = {...first, id:'other', venue:{fi:'WeeGee'}, address:{fi:' AHERTAJANTIE  5 '},
+    start:'2027-01-05T12:00:00+02:00'};
+  const saved = new Set([JSON.stringify([second.id, first.date])]);
+  const rows = occurrences([first,second,first], [saved], null, first.date);
+  assert.equal(rows.length,1);
+  assert.deepEqual([...saved],[rows[0].id]);
+  for (const change of [{address:{fi:'Katu 2'}}, {description:{fi:'Toinen työpaja'}},
+    {end:'2027-01-05T12:00:00Z'}, {title:{fi:'Musiikki'}}]) {
+    assert.equal(occurrences([first,{...second,...change}], [], null, first.date).length,2);
+  }
+});
+
+test('a dated exhibition and a separately published identical session appear once', () => {
+  const visit = {start:'2027-01-05T10:00:00Z',end:'2027-01-05T11:00:00Z'};
+  const range = {...exhibition,openingHours:{[dates[0]]:visit}};
+  const single = {...exhibition,...visit,id:'daily',longEvent:false,dates:[dates[0]]};
+  assert.deepEqual(occurrences([range,single], [], null, dates[0]).map(x=>x.date), dates);
+});
