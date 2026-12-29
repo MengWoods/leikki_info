@@ -1,3 +1,5 @@
+import { occurrences } from './occurrences.mjs';
+import { enrichHours } from './opening-hours.mjs';
 import { extraFeeds } from './sources.mjs';
 import { details, parseAge } from './details.mjs';
 import translations from './titles.json' with { type: 'json' };
@@ -107,7 +109,8 @@ export function normalize(event, feed, week, checkedAt) {
   const image = images.find(item => safeUrl(item.url) && item.photographer_name && ['event_only', 'cc_by'].includes(item.license));
   const activity = {
     id: event.id, city, date, start: event.start_time, end: event.end_time,
-    title, translatedTitle, description, category, ...info, dates, longEvent, price: event.admission ? {status:'paid',note:'admission',text:{}} : priceOf(event, text),
+    title, translatedTitle, description, category, ...info, dates, longEvent,
+    ...(longEvent ? {placeId:place.id, scheduleText:plain(event.description?.fi)} : {}), price: event.admission ? {status:'paid',note:'admission',text:{}} : priceOf(event, text),
     dropIn: /(ei (?:tarvitse )?(?:ennakko)?ilmoittautumis|ilman (?:ennakko)?ilmoittautumis|no (?:advance )?(?:registration|booking)|without (?:advance )?(?:registration|booking))/i.test(text),
     ageAdvice: /ikäsuositus|recommended age|suositellaan/i.test(text),
     ages: { min: minimum, max: maximum, confirmed: minimum !== null || maximum !== null || event.no_age_limit === true || /sopii kaikenikäisille|for all ages|kaikentasoisille ja -ikäisille/.test(text) },
@@ -219,6 +222,7 @@ export async function update(now = new Date()) {
   if (sources.every(source => source.status === 'failed') || !activities.length) throw new Error('No usable feed data; previous snapshot was left unchanged');
   const payload = { schemaVersion: 3, generatedAt: checkedAt, week, sources, activities: deduplicate(activities) };
   const rows=payload.activities;
+  await enrichHours(rows,week);
   const count=fn=>rows.filter(fn).length;
   const byCity=Object.fromEntries(cities.map(city=>[city,count(x=>x.city===city)]));
   const warnings=cities.filter(city=>!byCity[city]).map(city=>'No listings in '+city);
@@ -230,7 +234,11 @@ export async function update(now = new Date()) {
     source.primary=count(x=>x.source===source.name);
     source.uniqueTitles=new Set(rows.filter(x=>x.source===source.name).map(x=>x.title.fi || x.title.en)).size;
   }
-  payload.quality={byCity,duplicates:activities.length-rows.length,missingAge:count(x=>!x.ages.confirmed),
+  const cards=occurrences(rows,[],null,week.start);
+  const unknownTime=cards.filter(a=>a.multiDay).length;
+  const visitDays=cards.filter(a=>a.visit).length;
+  if (unknownTime) warnings.push(unknownTime+' daily listings without hours');
+  payload.quality={byCity,visitDays,unknownTime,duplicates:activities.length-rows.length,missingAge:count(x=>!x.ages.confirmed),
     estimatedEnvironment:count(x=>x.estimatedEnvironment),missingEnvironment:count(x=>x.environment==='unknown'),missingEnglish:count(x=>!x.title.en && !x.translatedTitle),
     unknownPrice:count(x=>x.price.status==='unknown'),stale:count(x=>x.stale),warnings};
   console.log(payload.quality);

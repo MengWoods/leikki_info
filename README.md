@@ -27,6 +27,6 @@ Run `npm test` to check the collector and `npm run update` to refresh the snapsh
 
 ## Sources and ratings
 
-- Listings come from Espoo Events and Helsinki Linked Events, including library listings, and from the public calendars of Vantaa (individual dated sessions), EMMA, Museo Leikki, MLL and Heureka. Daily exceptions apply, and some providers may have no eligible sessions. Listings merge when start time, city, normalized venue and title match. Multi-day exhibitions show “Check opening hours.” Dictionary-based English titles are labelled, and venue-based environment labels are estimates.
+- Listings come from Espoo Events and Helsinki Linked Events, including library listings, and from the public calendars of Vantaa (individual dated sessions), EMMA, Museo Leikki, MLL and Heureka. Daily exceptions apply, and some providers may have no eligible sessions. Listings merge when start time, city, normalized venue and title match. Multi-day exhibitions show daily visiting or venue hours when available, mark estimates with ≈, omit closed days, and group listings with unknown hours separately. Dictionary-based English titles are labelled, and venue-based environment labels are estimates.
 - **Age and price** depend on organiser data. Events with unknown ages appear as possible matches under every age filter. Check the original event page for eligibility, fees and registration.
 - **Recommendation stars** use a rules-based score that favours free active play and clear practical information. Each card shows its score breakdown under **Why this rating?**

@@ -5,14 +5,16 @@ export function occurrences(activities, preferences, preferredDate, today) {
   const result = [];
   const exhibitions = new Map();
   for (const activity of activities) {
-    const dates = activity.dates?.length ? activity.dates : [activity.date];
+    const dates = (activity.dates || [activity.date]).filter(day=>activity.openingHours?.[day]!==null);
     const untimed = activity.longEvent || dates.length > 1 || !activity.start?.includes('T')
       || localDay.format(new Date(activity.start)) !== activity.date;
     const legacyDay = preferredDate >= today && dates.includes(preferredDate)
       ? preferredDate : dates.find(date => date >= today) || dates[0];
     for (const date of dates) {
       const id = JSON.stringify([activity.id, date]);
-      const row = {...activity, date, id, sourceId:activity.id, multiDay:untimed};
+      const visit = activity.openingHours?.[date];
+      const row = {...activity, date, id, sourceId:activity.id, multiDay:untimed && !visit};
+      if (visit) Object.assign(row,{visit,start:visit.start,end:visit.end});
       // Overlapping listings for the same exhibition sometimes have different start timestamps.
       const venue = activity.venue?.fi || activity.venue?.en;
       const title = activity.title?.fi || activity.title?.en;
