@@ -23,10 +23,10 @@ Run `npm test` to check the collector and `npm run update` to refresh the snapsh
 
 - **Vercel** — Import the repository, select **Other**, leave the build command empty and use `.` as the output directory. With Git integration, snapshot commits trigger deployments.
 - **GitHub Actions** — The collector runs daily at **01:00 Finnish time** and needs repository write access. To run it manually, go to **Actions → Update family activities → Run workflow**.
-- **Feed failures** — If one feed fails, the collector retains eligible events from its previous snapshot, marks them outdated and reports the failure in Actions. If both feeds fail, it keeps the previous snapshot. The calendar warns when the snapshot is over 36 hours old or lacks full coverage through next week.
+- If a feed fails, eligible prior listings from that feed are retained and marked stale. If all feeds fail, the snapshot file stays unchanged. GitHub Actions health checks report counts and warn when a city has no listings or listing volume drops sharply.
 
 ## Sources and ratings
 
-- **Listings** come from the [Espoo Events API](https://api.espoo.fi/events/v1/) and [Linked Events API](https://api.hel.fi/linkedevents/v1/). The collector merges duplicates and includes scheduled public sessions at venues in the three cities. Vantaa has fewer listings, so its city calendar and other family venues are available in the link directory.
+- Listings come from Espoo Events and Helsinki Linked Events, including library listings, and from the public calendars of Vantaa (individual dated sessions), EMMA, Museo Leikki, MLL and Heureka. Daily exceptions apply, and some providers may have no eligible sessions. Listings merge when start time, city, normalized venue and title match. Multi-day exhibitions show “Check opening hours.” Dictionary-based English titles are labelled, and venue-based environment labels are estimates.
 - **Age and price** depend on organiser data. Events with unknown ages appear as possible matches under every age filter. Check the original event page for eligibility, fees and registration.
 - **Recommendation stars** use a rules-based score that favours free active play and clear practical information. Each card shows its score breakdown under **Why this rating?**

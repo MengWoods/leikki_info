@@ -1,10 +1,14 @@
+import { extraFeeds } from './sources.mjs';
+import { details, parseAge } from './details.mjs';
+import translations from './titles.json' with { type: 'json' };
 import { convert } from 'html-to-text';
 import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 export const feeds = [
   { id: 'espoo', name: 'City of Espoo', base: 'https://api.espoo.fi/events/v1/' },
-  { id: 'helsinki', name: 'Linked Events (Helsinki, Espoo, Vantaa)', base: 'https://api.hel.fi/linkedevents/v1/', params: { division: 'espoo,helsinki,vantaa' } }
+  { id: 'helsinki', name: 'Linked Events (Helsinki, Espoo, Vantaa)', base: 'https://api.hel.fi/linkedevents/v1/', params: { division: 'espoo,helsinki,vantaa' } },
+  ...extraFeeds
 ];
 export const cities = ['espoo', 'helsinki', 'vantaa'];
 const dateFormatter = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Helsinki', year: 'numeric', month: '2-digit', day: '2-digit' });
@@ -49,7 +53,7 @@ export function scoreActivity(activity) {
   const reasons = [];
   if (price === 'free') reasons.push({ key: 'freeSource', points: 30 });
   else if (price === 'paid' && Object.keys(activity.price.text || {}).length) reasons.push({ key: 'pricedOffer', points: 20 });
-  reasons.push({ key: activity.category, points: { movement: 30, play: 25, creative: 20, quiet: 15 }[activity.category] });
+  reasons.push({ key: activity.category, points: { movement: 30, play: 25, creative: 20, quiet: 15 }[activity.category] ?? (activity.category === 'other' ? 10 : 20) });
   if (activity.ages.confirmed) reasons.push({ key: 'knownAge', points: 15 });
   const minutes = (new Date(activity.end) - new Date(activity.start)) / 60000;
   if (activity.end && minutes >= 30 && minutes <= 120) reasons.push({ key: 'duration', points: 10 });
@@ -59,12 +63,15 @@ export function scoreActivity(activity) {
 }
 export function normalize(event, feed, week, checkedAt) {
   if (!event.start_time || event.deleted || event.event_status !== 'EventScheduled' || event.super_event_type || event.sub_events?.length) return null;
-  const date = localDate(event.start_time);
+  if (!Number.isFinite(Date.parse(event.start_time)) || (event.end_time && !(Date.parse(event.end_time)>Date.parse(event.start_time)))) return null;
+  const firstDay = localDate(event.start_time);
+  const date = firstDay < week.start && event.end_time && localDate(Date.parse(event.end_time)-1) >= week.start ? week.start : firstDay;
   if (!week.days.includes(date)) return null;
   const title = multilingual(event.name);
-  const description = multilingual(event.short_description || event.description);
+  if (!title.fi && !title.en) return null;
+  const description = { ...multilingual(event.description), ...Object.fromEntries(Object.entries(multilingual(event.short_description)).filter(([,v])=>v!=='-')) };
   const fullText = plain(Object.values(event.description || {}).join(' '));
-  const text = `${Object.values(title).join(' ')} ${fullText}`.toLowerCase();
+  const text = `${Object.values(title).join(' ')} ${Object.values(description).join(" ")} ${fullText}`.toLowerCase();
   const titleText = Object.values(title).join(' ');
   const babyOnly = /(vauva|vauvo|babies|baby|infant)/i.test(titleText) && !/(taapero|toddler|sisar|sibling|perhe|family)/i.test(titleText);
   if (/(senior|seniori|senpp|ikäihmi|eläkeläi|older adults)/i.test(titleText) && !/(perhe|family|families|laps|children|kids)/i.test(titleText)) return null;
@@ -73,46 +80,95 @@ export function normalize(event, feed, week, checkedAt) {
   const place = event.location || {};
   const city = place.divisions?.find(division => division.type === 'muni')?.ocd_id?.split(':').at(-1);
   if (!cities.includes(city)) return null;
-  if (/(vain päiväk|päiväkodeille|daycare cent(?:er|re)s|school groups only|vapaaehtoisten koulutus|volunteer training|aikuisille|for adults)/i.test(text)) return null;
-  const explicitAges = text.match(/(\d{1,2})\s*[-\u2013]\s*(\d{1,2})\s*[- ]?(?:vuotia|year[- ]olds?|years? old)/i);
+  if (/(päiväkotiryhmille|vain päiväk|päiväkodeille|daycare cent(?:er|re)s|school groups only|vapaaehtoisten koulutus|volunteer training)/i.test(text)) return null;
+  if (/aikuisille|for adults/i.test(titleText) && !/perhe|laps|famil|children|nuor|youth/i.test(titleText)) return null;
+  if (/vain aikuisille|adults only|peruttu:|cancelled:/i.test(text)) return null;
+  const [low,high] = parseAge(text);
+  const ageFromSource = event.audience_min_age != null || event.audience_max_age != null || event.no_age_limit === true;
   const gradeMinimum = grade ? Number(grade.slice(1).find(Boolean)) + 6 : null;
-  const minimum = event.audience_min_age == null ? (explicitAges ? Number(explicitAges[1]) : babyOnly ? 0 : gradeMinimum) : Number(event.audience_min_age);
-  const maximum = event.audience_max_age == null ? (explicitAges ? Number(explicitAges[2]) : babyOnly ? 1 : null) : Number(event.audience_max_age);
+  const minimum = event.audience_min_age == null ? (ageFromSource ? null : low ?? (babyOnly ? 0 : gradeMinimum)) : Number(event.audience_min_age);
+  const maximum = event.audience_max_age == null ? (ageFromSource ? null : high ?? (babyOnly ? 1 : null)) : Number(event.audience_max_age);
+  if (minimum !== null && maximum !== null && minimum > maximum) return null;
   if ((minimum !== null && minimum >= 16) || (maximum !== null && maximum < 0)) return null;
-  const family = /(perhe|family|families|laps|children|kids|leikki|playground|taapero|toddler|vauva|vauvo|baby|babies|satutuokio|story.?time)/i.test(text);
+  const family = event.family || /alle (?:1[0-8]|[1-9])[- ]?v.{0,16}(?:ilmais|maksut|vapaa pääsy)/i.test(text) || /(kaikenikäis|kaiken ikäis|kaikentasoisille ja -ikäisille|all ages|alla åldrar|barnfamil|pelipäiv|koululaisille|perhe|family|families|laps|children|kids|leikki|playground|taapero|toddler|vauva|vauvo|baby|babies|satutuokio|story.?time)/i.test(text);
   if (!family && minimum === null && maximum === null) return null;
-  const category = /(perhepeuhu|perheliikunta|jumppa|dance|tanssi|liikunta|movement|exercise|temppurata|obstacle|liikettä)/i.test(text) ? 'movement'
-    : /(leikkipuisto|asukaspuisto|playground|leikki|perheaamu|perhekahvila|family caf|family morning|play session)/i.test(text) ? 'play'
-    : /(satutuokio|story.?time|reading|lukutuokio)/i.test(text) ? 'quiet' : 'creative';
-  const environment = /(ulkona|outdoors|outdoor activity)/i.test(text) ? 'outdoor' : /(sisätil|indoors|indoor activity)/i.test(text) ? 'indoor' : 'unknown';
+  const info = details(text,titleText,Object.values(place.name || {}).join(' '));
+  if (feed.id==='heureka' && !info.tags.includes('science')) info.tags=['science',...info.tags.filter(k=>k!=='other')];
+  const category = info.tags.includes('movement') && info.tags[0]==='play' ? 'movement' : info.tags[0];
+  const translatedTitle = !title.en && Object.hasOwn(translations,title.fi) ? translations[title.fi] : undefined;
+  const longEvent = Date.parse(event.end_time)-Date.parse(event.start_time) >= 86400000;
+  const lastDay = longEvent ? localDate(Date.parse(event.end_time)-1) : firstDay;
+  // A term-long course is not evidence of daily sessions.
+  if (lastDay!==firstDay && !/näyttely|exhibition|utställning|esillä .{0,80}(veistoksia|maalauksia|valokuvia)/i.test(text)) return null;
+  const dates = week.days.filter(day => day>=firstDay && day<=lastDay);
+  if (!dates.length) return null;
   const sourceUrl = feed.id === 'espoo' ? `https://www.espoo.fi/en/events/${event.id}` : `https://tapahtumat.hel.fi/en/events/${event.id}`;
   const images = event.images || [];
   const image = images.find(item => safeUrl(item.url) && item.photographer_name && ['event_only', 'cc_by'].includes(item.license));
   const activity = {
     id: event.id, city, date, start: event.start_time, end: event.end_time,
-    title, description, category, environment, price: priceOf(event, text),
+    title, translatedTitle, description, category, ...info, dates, longEvent, price: event.admission ? {status:'paid',note:'admission',text:{}} : priceOf(event, text),
     dropIn: /(ei (?:tarvitse )?(?:ennakko)?ilmoittautumis|ilman (?:ennakko)?ilmoittautumis|no (?:advance )?(?:registration|booking)|without (?:advance )?(?:registration|booking))/i.test(text),
-    ages: { min: minimum, max: maximum, confirmed: minimum !== null || maximum !== null || event.no_age_limit === true },
+    ageAdvice: /ikäsuositus|recommended age|suositellaan/i.test(text),
+    ages: { min: minimum, max: maximum, confirmed: minimum !== null || maximum !== null || event.no_age_limit === true || /sopii kaikenikäisille|for all ages|kaikentasoisille ja -ikäisille/.test(text) },
     venue: multilingual(place.name), address: multilingual(place.street_address),
     languages: (event.in_language || []).map(item => item['@id']?.match(/language\/([^/]+)/)?.[1]).filter(Boolean),
     registrationUrl: safeUrl(event.event_registration_link || event.registration?.enrolment_url),
     infoUrls: Object.fromEntries(Object.entries(event.info_url || {}).map(([language, url]) => [language, safeUrl(url)]).filter(([, url]) => url)),
-    sourceUrls: { en: sourceUrl, fi: sourceUrl.replace('/en/', '/fi/') },
+    sourceUrls: safeUrl(event.official) ? {fi:safeUrl(event.official),en:safeUrl(event.official)} : { en: sourceUrl, fi: sourceUrl.replace('/en/', '/fi/') },
     source: feed.name, checkedAt,
     image: image ? { url: image.url, credit: `${image.photographer_name} / ${feed.name}`, license: image.license } : null
   };
+  if (/ei vaadi (?:ennakko)?ilmoittautumista|registration is not required/i.test(text)) activity.dropIn=true;
+  if (!activity.dropIn && /ilmoittaudu|ilmoittautuminen vaaditaan|registration required|ennakkoilmoittautuminen pakollinen/.test(text)) activity.conditions.push('required');
+  if (activity.price.status==='unknown' && /vapaa pääsy|free admission|maksuton tapahtuma/.test(text) && !feeText.test(text)) activity.price.status='free';
+  if (activity.price.status==='free' && activity.conditions.some(k=>['materials','admission'].includes(k))) activity.price.status='unknown';
+  const prices = {};
+  for (const [key,pattern] of Object.entries({
+    child:/(?:lapset|children)(?:\s+\d{1,2}[-–]\d{1,2}\s*v\.?)?\s*:?\s*(\d+(?:[.,]\d+)?\s*€)/i,
+    adult:/(?:aikuiset|adults)\s*:?\s*(\d+(?:[.,]\d+)?\s*€)/i,
+    family:/(?:perhelippu|family ticket)\s*:?\s*(\d+(?:[.,]\d+)?\s*€)/i
+  })) {
+    const price=text.match(pattern)?.[1];
+    if (price) prices[key]=price;
+  }
+  if (Object.keys(prices).length) {
+    activity.prices=prices;
+    if (Object.values(prices).some(p=>parseFloat(p.replace(',','.'))>0)) activity.price.status='paid';
+  }
+  activity.practical = multilingual(Object.fromEntries(['en','fi'].map(lang=>[lang,
+    plain(event.description?.[lang] || event.short_description?.[lang]).replace(/\bv\.\s+(?=(?:ilmais|maksut|vapaa|\d+\s*€))/gi,'v ').split(/(?<=[.!?])\s+/).filter(line=>/€|ilmoitta|register|registration|varuste|equipment|kirjastokort|pääsylip|huoltaj|materiaalimaksu/i.test(line)).join(' ').slice(0,480)])));
+  const deadline=text.match(/(?:ilmoittaudu|ilmoittautuminen|register by|registration closes)[^.!?]{0,40}?(\d{1,2}\.\d{1,2}\.(?:\d{4})?)\s*(?:mennessä|viimeistään|klo|by)/i);
+  if (deadline) activity.deadline=deadline[1];
   return { ...activity, score: scoreActivity(activity) };
 }
 export function deduplicate(events) {
   const found = new Map();
   for (const event of events) {
-    const key = `${event.start}|${event.city}|${event.title.fi || event.title.en}|${event.venue.fi || event.venue.en}`.toLowerCase();
-    if (!found.has(key)) found.set(key, event);
+    const canonical = value => value.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    const venue = canonical(event.venue.fi || event.venue.en || event.address.fi || event.id).replace(/^emma espoon modernin taiteen museo$/, 'emma');
+    const key = [Date.parse(event.start),event.city,canonical(event.title.fi || event.title.en),venue].join('|');
+    const old = found.get(key);
+    if (!old || (old.stale && !event.stale)) { found.set(key,event); continue; }
+    if (event.stale) continue;
+    const merged = {...old, alsoListedBy:[...new Set([...(old.alsoListedBy || []),event.source])].filter(name=>name!==old.source), registrationUrl:old.registrationUrl || event.registrationUrl,
+      price:old.price.status==='unknown' ? event.price : old.price,
+      ages:old.ages.confirmed ? old.ages : event.ages,
+      tags:[...new Set([...(old.tags || [old.category]),...(event.tags || [event.category])])],
+      languages:[...new Set([...old.languages,...event.languages])],
+      conditions:[...new Set([...(old.conditions || []),...(event.conditions || [])])]};
+    for (const field of ['title','description','address','infoUrls','practical']) merged[field]={...event[field],...old[field]};
+    found.set(key,{...merged,score:scoreActivity(merged)});
   }
   return [...found.values()].sort((first, second) => first.date.localeCompare(second.date)
     || first.start.localeCompare(second.start));
 }
 async function collect(feed, week, checkedAt) {
+  if (feed.read) {
+    const rows = await feed.read(feed.base,week);
+    return {raw:rows.length,activities:rows.map(row=>normalize(row,feed,week,checkedAt)).filter(Boolean)};
+  }
+  let raw=0;
   const first = new URL('event/', feed.base);
   first.search = new URLSearchParams({ start: week.start, end: week.end, include: 'location', page_size: '100', format: 'json', ...feed.params });
   let next = first.href;
@@ -124,6 +180,7 @@ async function collect(feed, week, checkedAt) {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
     if (!Array.isArray(payload.data)) throw new Error('Unexpected event response');
+    raw+=payload.data.length;
     for (const event of payload.data) {
       const activity = normalize(event, feed, week, checkedAt);
       if (activity) activities.push(activity);
@@ -135,7 +192,7 @@ async function collect(feed, week, checkedAt) {
       next = canonical.href;
     } else next = null;
   }
-  return { activities, pages };
+  return { activities, pages, raw };
 }
 export async function update(now = new Date()) {
   const week = activityWindow(now);
@@ -148,18 +205,35 @@ export async function update(now = new Date()) {
   for (const feed of feeds) {
     try {
       const result = await collect(feed, week, checkedAt);
+      if (!result.raw && (!feed.read || feed.id==='vantaa')) throw Error('Empty municipal response');
       activities.push(...result.activities);
-      sources.push({ id: feed.id, name: feed.name, url: feed.base, status: 'ok', checkedAt, count: result.activities.length });
-      console.log(`${feed.name}: ${result.activities.length} activities (${result.pages} pages)`);
+      sources.push({ id: feed.id, name: feed.name, url: feed.base, status: 'ok', checkedAt, raw:result.raw, rejected:result.raw-result.activities.length, count: result.activities.length });
+      console.log(`${feed.name}: ${result.activities.length} activities (${result.raw} records)`);
     } catch (error) {
-      const retained = previous.schemaVersion === 3 ? previous.activities.filter(activity => activity.source === feed.name && week.days.includes(activity.date)).map(activity => ({ ...activity, stale: true })) : [];
+      const retained = previous.schemaVersion === 3 ? previous.activities.filter(activity => (activity.source === feed.name || activity.alsoListedBy?.includes(feed.name)) && (activity.dates || [activity.date]).some(day=>week.days.includes(day))).map(activity => ({ ...activity, stale: true })) : [];
       activities.push(...retained);
       sources.push({ id: feed.id, name: feed.name, url: feed.base, status: 'failed', checkedAt: previous.sources.find(source => source.id === feed.id)?.checkedAt || null, error: error.message, count: retained.length });
       console.error(`${feed.name}: ${error.message}`);
     }
   }
-  if (sources.every(source => source.status === 'failed')) throw new Error('All feeds failed; previous snapshot was left unchanged');
+  if (sources.every(source => source.status === 'failed') || !activities.length) throw new Error('No usable feed data; previous snapshot was left unchanged');
   const payload = { schemaVersion: 3, generatedAt: checkedAt, week, sources, activities: deduplicate(activities) };
+  const rows=payload.activities;
+  const count=fn=>rows.filter(fn).length;
+  const byCity=Object.fromEntries(cities.map(city=>[city,count(x=>x.city===city)]));
+  const warnings=cities.filter(city=>!byCity[city]).map(city=>'No listings in '+city);
+  for (const source of sources) {
+    const before=previous.sources.find(s=>s.id===source.id)?.count;
+    if (before>=10 && source.count<before/4) warnings.push(source.name+' volume down over 75%');
+  }
+  for (const source of sources) {
+    source.primary=count(x=>x.source===source.name);
+    source.uniqueTitles=new Set(rows.filter(x=>x.source===source.name).map(x=>x.title.fi || x.title.en)).size;
+  }
+  payload.quality={byCity,duplicates:activities.length-rows.length,missingAge:count(x=>!x.ages.confirmed),
+    estimatedEnvironment:count(x=>x.estimatedEnvironment),missingEnvironment:count(x=>x.environment==='unknown'),missingEnglish:count(x=>!x.title.en && !x.translatedTitle),
+    unknownPrice:count(x=>x.price.status==='unknown'),stale:count(x=>x.stale),warnings};
+  console.log(payload.quality);
   await mkdir(new URL('../data/', import.meta.url), { recursive: true });
   const temporary = new URL('../data/activities.json.tmp', import.meta.url);
   await writeFile(temporary, `${JSON.stringify(payload, null, 2)}\n`);

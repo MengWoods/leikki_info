@@ -88,3 +88,80 @@ test('keeps official bilingual content, strips markup and rejects dangerous link
   assert.equal(deduplicate([activity, activity]).length, 1);
   assert.match(activity.sourceUrls.fi, /espoo\.fi\/fi\/events\//);
 });
+
+import { helsinkiTime, vantaaEvents } from './sources.mjs';
+test('parses age guidance separately from price and supervision conditions', () => {
+  for (const [fi,min,max] of [['0–3 -v',0,3],['yli 1-vuotiaille',1,null],['alle 7-vuotiaille',null,6],['4–9 år',4,9],['alle 7-vuotiaat maksutta',null,null]]) {
+    const {ages}=result({description:{fi}});
+    assert.deepEqual([ages.min,ages.max],[min,max]);
+  }
+});
+test('handles Helsinki time, including the spring gap', () => {
+  assert.equal(helsinkiTime('2027-01-02 12:00:00'),'2027-01-02T10:00:00.000Z');
+  assert.equal(helsinkiTime('2026-07-02 12:00:00'),'2026-07-02T09:00:00.000Z');
+  assert.throws(()=>helsinkiTime('2026-03-29 03:30:00'));
+});
+test('overlap excludes exclusive midnight and events already over', () => {
+  const prior={name:{en:'Family exhibition'},start_time:'2026-11-06T09:00:00Z'};
+  assert.deepEqual(result({...prior,end_time:'2026-11-09T22:00:00Z'}).dates,['2026-11-08','2026-11-09']);
+  assert.equal(result({...prior,end_time:'2026-11-07T22:00:00Z'}),null);
+});
+test('Vantaa uses scheduled sessions only and excludes unavailable dates', () => {
+  const date={start:event.start_time,end:event.end_time};
+  const page={_id:'demo',name:'Shakki',locations:[{address:'Katu 1, Vantaa'}],globalContentCategories:['Kids and family'],
+    event:{dates:[date,{...date,isCancelled:true},{...date,isSoldOut:true}]}};
+  const rows=vantaaEvents([page,{...page,locations:[{address:'Turku'}]}]);
+  assert.equal(rows.length,1);
+  const a=normalize(rows[0],feeds[2],week,'2026-11-08');
+  assert.equal(a.city,'vantaa');
+  assert.equal(a.category,'games');
+  assert.equal(a.sourceUrls.fi,'https://tapahtumat.vantaa.fi/fi-FI/page/demo');
+});
+test('matches multiple tags, distinguishes estimated venue and explicit outdoor sessions', () => {
+  assert.equal(result({}).estimatedEnvironment,true);
+  const a=result({description:{en:'Outdoor science workshop for adults and children. Registration required.'}});
+  assert.equal(a.environment,'outdoor');
+  assert.ok(a.tags.includes('science') && a.tags.includes('creative'));
+  assert.ok(a.conditions.includes('required'));
+});
+test('merges complementary details and prefers live listings', () => {
+  const a=result({name:{fi:'Perhe-peli'}});
+  const b=result({name:{fi:'Perhe peli',en:'Family game'},event_registration_link:'https://example.com/signup'});
+  const merged=deduplicate([a,b]);
+  assert.equal(merged.length,1);
+  assert.equal(merged[0].registrationUrl,b.registrationUrl);
+  assert.equal(merged[0].title.en,b.title.en);
+  assert.equal(deduplicate([{...a,stale:true},b])[0].stale,undefined);
+});
+test('keeps short evening events on their start day without expanding courses', () => {
+  assert.deepEqual(result({end_time:'2026-11-09T22:15:00Z'}).dates,['2026-11-09']);
+  assert.equal(result({end_time:'2027-01-09T12:00:00Z'}),null);
+});
+import {heurekaEvents} from './sources.mjs';
+test('Heureka holiday and exception schedules override normal showtimes', () => {
+  const html=`window.eventCalendarData = [{"nimi":"Physics","kesto":20,"ajat":{"maanantai":["10.00"],"tiistai":["12.00"]}}];
+  window.eventExceptionsData = [{"alkaa":"2026-11-09","paattyy":"2026-11-09","appliesToEvents":["Physics"],"ajat":{"maanantai":["15.30"]}}];
+  window.disabledHolidays = ["2026-11-10"];`;
+  const events=heurekaEvents(html,week);
+  assert.equal(events.length,1);
+  assert.equal(events[0].start_time,'2026-11-09T13:30:00.000Z');
+  assert.equal(events[0].end_time,'2026-11-09T13:50:00.000Z');
+});
+test('source ages override inferred text and practical details survive short summaries', () => {
+  const a=result({audience_min_age:8,short_description:{fi:'-'},description:{fi:'Perheille 3–6 v. Ilmoittaudu 7.11.2026 mennessä.'}});
+  assert.equal(a.ages.max,null);
+  assert.equal(a.ages.min,8);
+  assert.equal(a.deadline,'7.11.2026');
+  assert.match(a.description.fi,/Perheille/);
+});
+test('ticket brackets are not admission age limits', () => {
+  const a=result({description:{fi:'Perhepäivä. Aikuiset 16 €, lapset 7–17 v. 7 €, alle 7-vuotiaat lapset 0 €.'}});
+  assert.equal(a.ages.confirmed,false);
+  assert.deepEqual(a.prices,{adult:'16 €',child:'7 €'});
+  assert.equal(a.price.status,'paid');
+});
+test('a range remains valid when an adult accompanies children', () => {
+  const a=result({description:{fi:'0-3 -v vauvoille ja taaperoille oman aikuisen kanssa. Vapaa pääsy!'}});
+  assert.deepEqual(a.ages,{min:0,max:3,confirmed:true});
+  assert.ok(a.conditions.includes('guardian'));
+});

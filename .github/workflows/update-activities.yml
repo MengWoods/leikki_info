@@ -34,5 +34,4 @@ jobs:
             git push
           fi
       - name: Report source health
-        run: |
-          node --input-type=module -e 'import fs from "node:fs"; const data=JSON.parse(fs.readFileSync("data/activities.json","utf8")); for(const source of data.sources) { fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${source.name}: ${source.status}, ${source.count} activities\n\n`); } if(data.sources.some(source=>source.status!=="ok")) process.exitCode=1;'
+        run: node scripts/health.mjs
