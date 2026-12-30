@@ -125,8 +125,9 @@
     .week-divider { flex:0 0 auto; align-self:stretch; display:flex; align-items:center; padding:0 2px; }
     .week-divider span { writing-mode:vertical-rl; transform:rotate(180deg); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); border-left:1px solid var(--line); padding-left:6px; }
 
-    .filters { display:flex; gap:8px; align-items:center; padding:2px 0 10px; overflow-x:auto; scrollbar-width:none; }
-    .filters::-webkit-scrollbar { display:none; }
+    .filters { display:flex; gap:8px; align-items:center; padding:2px 0 10px; }
+    .filter-options { display:flex; align-items:center; gap:inherit; min-width:0; overflow-x:auto; scrollbar-width:none; }
+    .filter-options::-webkit-scrollbar { display:none; }
     .pill { position:relative; flex:0 0 auto; display:flex; align-items:center; }
     .pill::after { content:''; position:absolute; right:13px; width:6px; height:6px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-2px) rotate(45deg); pointer-events:none; color:var(--muted); }
     .pill .dd-btn { background:var(--field); border:1px solid var(--line); border-radius:999px; padding:7px 32px 7px 14px; min-height:38px; font-size:14px; font-weight:600; color:var(--ink); }
@@ -291,12 +292,11 @@
       .day-tab { padding:4px 2px 5px; font-size:11px; border-radius:8px; }
       .day-tab .count { font-size:10px; min-height:14px; }
       /* Phone: one compact row of icon buttons; active filters are tinted green (value in the menu/tooltip) */
-      .filters { flex-wrap:wrap; overflow:visible; padding:0 0 8px; gap:5px; }
+      .filters { padding:0 0 8px; gap:5px; }
       .pill { flex:0 0 auto; min-width:0; }
       .pill::after { display:none; }
       .pill .dd-btn { width:32px; height:32px; min-height:0; padding:0; justify-content:center; font-size:13px; }
       .pill .dd-btn .val, .time-chip .lbl, .time-chip .n { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-      .pill.sort { margin-left:auto; }
       .time-toggles { flex:0 0 auto; padding:1px; }
       .time-chip { min-height:28px; padding:0 7px; }
       .reset { flex:0 0 auto; width:28px; height:28px; padding:0; font-size:0; text-decoration:none; border-radius:999px; position:relative; }
@@ -380,13 +380,15 @@
     <div class="wrap">
       <div class="days" id="days" role="tablist" aria-label="Days"></div>
       <div class="filters" id="filters" role="group" aria-label="Filters">
-        <div class="pill"><select id="age" hidden multiple data-label="age"></select></div>
-        <div class="pill"><select id="city" hidden multiple data-label="city"></select></div>
-        <div class="time-toggles" id="times" role="group"></div>
-        <div class="pill"><select id="price" hidden data-label="priceLabel"></select></div>
-        <div class="pill"><select id="category" hidden data-label="activityType"></select></div>
-        <div class="pill"><select id="setting" hidden data-label="setting"></select></div>
-        <button type="button" class="reset" id="reset" hidden data-i18n="reset">Clear</button>
+        <div class="filter-options" id="filter-options">
+          <div class="pill"><select id="age" hidden multiple data-label="age"></select></div>
+          <div class="pill"><select id="city" hidden multiple data-label="city"></select></div>
+          <div class="time-toggles" id="times" role="group"></div>
+          <div class="pill"><select id="price" hidden data-label="priceLabel"></select></div>
+          <div class="pill"><select id="category" hidden data-label="activityType"></select></div>
+          <div class="pill"><select id="setting" hidden data-label="setting"></select></div>
+          <button type="button" class="reset" id="reset" hidden data-i18n="reset">Clear</button>
+        </div>
         <div class="pill sort"><select id="sort" hidden data-label="sort"></select></div>
       </div>
     </div>
@@ -565,6 +567,7 @@
       city: '<path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
       price: '<path d="M17.5 6.5a7 7 0 1 0 0 11M4 10h9M4 14h9"/>',
       category: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><circle cx="17" cy="7" r="3.5"/><path d="M7 13.5l3.8 7H3.2z"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/>',
+      setting: '<path d="M2 11l6-6 6 6M4 10v10h8V10M7 20v-5h2v5M15 16l4-10 4 10zM19 16v4"/>',
       sort: '<path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/>'
     };
     const times = loadSet('leikki-time', slots);
@@ -1196,7 +1199,7 @@
     };
     window.addEventListener('scroll', onScroll, { passive:true });
     window.addEventListener('scroll', () => closeMenu(false), { passive:true });
-    get('filters').addEventListener('scroll', () => closeMenu(false), { passive:true });
+    get('filter-options').addEventListener('scroll', () => closeMenu(false), { passive:true });
 
     buildControls(); onScroll(); render(); load();
     if (!showWeatherPreview) loadWeather();
