@@ -61,3 +61,34 @@ test('a dated exhibition and a separately published identical session appear onc
   const single = {...exhibition,...visit,id:'daily',longEvent:false,dates:[dates[0]]};
   assert.deepEqual(occurrences([range,single], [], null, dates[0]).map(x=>x.date), dates);
 });
+
+import { groupSessions, selectSessions } from './occurrences.mjs';
+
+test('same-day shows share one card and each session retains its time and calendar id',()=>{
+  const show={...exhibition,longEvent:false,dates:[dates[0]],start:'2027-01-05T08:00:00Z',id:'a'};
+  const later={...show,start:'2027-01-05T13:00:00Z',id:'b',image:{url:'https://example.org/poster'}};
+  const tomorrow={...show,date:dates[1],dates:[dates[1]],start:'2027-01-06T08:00:00Z',id:'c'};
+  const rows=occurrences([later,show,tomorrow],[],null,dates[0]);
+  const saved=new Set([rows[0].id]);
+  const groups=groupSessions(rows,[saved]);
+  assert.equal(groups.length,2);
+  assert.deepEqual(groups[0].sessions.map(x=>x.sourceId),['a','b']);
+  assert.ok(saved.has(groups[0].id));
+  assert.equal(groups[0].image.url,later.image.url);
+  const filtered=selectSessions(groups[0],x=>x.start===later.start);
+  assert.equal(filtered.start,later.start);
+  assert.equal(filtered.sessions[0].id,rows[0].id);
+  assert.equal(filtered.id,groups[0].id);
+  assert.equal(selectSessions(groups[0],()=>false),null);
+  for(const change of [{venue:{fi:'Other'}},{ages:{min:12}},{registrationUrl:'https://example.org/signup'}]) {
+    assert.equal(groupSessions([rows[0],{...rows[1],...change}]).length,2);
+  }
+});
+
+test('same museum and street with postal suffix retain the official photo',()=>{
+  const first={...exhibition,address:{fi:'Katu 1'}};
+  const second={...first,id:'other',address:{fi:'Katu 1, 00100 Helsinki'},image:{url:'https://example.org/photo'}};
+  const rows=occurrences([first,second],[],null,dates[0]);
+  assert.equal(rows.length,2);
+  assert.ok(rows.every(x=>x.image===second.image));
+});

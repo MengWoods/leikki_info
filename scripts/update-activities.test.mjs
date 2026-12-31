@@ -108,12 +108,13 @@ test('overlap excludes exclusive midnight and events already over', () => {
 });
 test('Vantaa uses scheduled sessions only and excludes unavailable dates', () => {
   const date={start:event.start_time,end:event.end_time};
-  const page={_id:'demo',name:'Shakki',locations:[{address:'Katu 1, Vantaa'}],globalContentCategories:['Kids and family'],
+  const page={_id:'demo',name:'Shakki',imageDesktop:'a'.repeat(64),locations:[{address:'Katu 1, Vantaa'}],globalContentCategories:['Kids and family'],
     event:{dates:[date,{...date,isCancelled:true},{...date,isSoldOut:true}]}};
   const rows=vantaaEvents([page,{...page,locations:[{address:'Turku'}]}]);
   assert.equal(rows.length,1);
   const a=normalize(rows[0],feeds[2],week,'2026-11-08');
   assert.equal(a.city,'vantaa');
+  assert.equal(a.image.url,'https://localhub-oy.s3.eu-central-1.amazonaws.com/images/'+'a'.repeat(64));
   assert.equal(a.category,'games');
   assert.equal(a.sourceUrls.fi,'https://tapahtumat.vantaa.fi/fi-FI/page/demo');
 });
@@ -139,11 +140,12 @@ test('keeps short evening events on their start day without expanding courses', 
 });
 import {heurekaEvents} from './sources.mjs';
 test('Heureka holiday and exception schedules override normal showtimes', () => {
-  const html=`window.eventCalendarData = [{"nimi":"Physics","kesto":20,"ajat":{"maanantai":["10.00"],"tiistai":["12.00"]}}];
+  const html=`window.eventCalendarData = [{"nimi":"Physics","kuva":"//www.heureka.fi/show.jpg","kesto":20,"ajat":{"maanantai":["10.00"],"tiistai":["12.00"]}}];
   window.eventExceptionsData = [{"alkaa":"2026-11-09","paattyy":"2026-11-09","appliesToEvents":["Physics"],"ajat":{"maanantai":["15.30"]}}];
   window.disabledHolidays = ["2026-11-10"];`;
   const events=heurekaEvents(html,week);
   assert.equal(events.length,1);
+  assert.equal(events[0].images[0].url,'https://www.heureka.fi/show.jpg');
   assert.equal(events[0].start_time,'2026-11-09T13:30:00.000Z');
   assert.equal(events[0].end_time,'2026-11-09T13:50:00.000Z');
 });
@@ -164,4 +166,48 @@ test('a range remains valid when an adult accompanies children', () => {
   const a=result({description:{fi:'0-3 -v vauvoille ja taaperoille oman aikuisen kanssa. Vapaa pääsy!'}});
   assert.deepEqual(a.ages,{min:0,max:3,confirmed:true});
   assert.ok(a.conditions.includes('guardian'));
+});
+
+import { museumHours, luxEvents, holidayEvents } from './sources.mjs';
+
+test('accepts dated reschedules, museum open days and all ages without admitting cancellations',()=>{
+  const plain={name:{fi:'Konsertti'},description:{}};
+  assert.ok(result({...plain,no_age_limit:true,event_status:'EventRescheduled'}));
+  assert.ok(result({...plain,name:{fi:'Koulumuseo Lagstad on avoinna'}}));
+  assert.ok(result({...plain,description:{fi:'Ikärajaton'}}));
+  assert.equal(result({...plain,no_age_limit:true,event_status:'EventCancelled'}),null);
+  assert.equal(result({...plain,no_age_limit:true,audience_min_age:18}),null);
+  assert.equal(result(plain),null);
+});
+
+test('a source photo can lack photographer and licence, but a missing photo stays absent',()=>{
+  const photo=result({images:[{url:'javascript:bad'},{url:'https://example.org/1.jpg'}]});
+  assert.deepEqual(photo.image,{url:'https://example.org/1.jpg',credit:feeds[0].name,license:null});
+  const empty=result({});
+  assert.equal(empty.image,null);
+  assert.deepEqual(deduplicate([empty,photo])[0].image,photo.image);
+});
+
+test('museum exceptions override regular hours, including closures',()=>{
+  const html='<p>ma–pe 11–19</p><p>la–su 11–17</p><h3>Poikkeusaukioloajat</h3><p>01.01. uudenvuodenpäivä, suljettu</p><p>06.01. loppiainen, 11–17</p>';
+  assert.equal(museumHours(html,'2027-01-01'),'');
+  assert.equal(museumHours(html,'2027-01-02'),'11:00–17:00');
+  assert.equal(museumHours(html,'2027-01-06'),'11–17');
+});
+
+test('festival dates span new year without repeating into the next season',()=>{
+  const html='<h1>Lux Helsinki 30.12.2026–6.1.2027</h1><p>Teokset ovat avoinna klo 17–22.</p>';
+  const rows=luxEvents(html,{days:['2026-12-29','2026-12-31','2027-01-06','2027-01-07']},'https://luxhelsinki.fi/');
+  assert.deepEqual(rows.map(x=>x.start_time),['2026-12-31T15:00:00.000Z','2027-01-06T15:00:00.000Z']);
+  assert.equal(rows[0].images,undefined);
+});
+
+test('holiday bulletin uses the games interval and separates grade-specific shifts',()=>{
+  const html='<p><strong>Pointti (pelien ikärajat 12- 20 v)</strong></p><ul><li>2.1.Kirjasto auki klo 10-18. Pelit auki klo 11-17.30</li></ul>'+
+    '<p><strong>Suvela</strong></p><ul><li>2.1. klo 14–16, 3.lk-6.lk ja klo 17–21, 7.lk- 17 v.</li></ul>';
+  const rows=holidayEvents(html,{days:['2027-01-02']},'https://www.espoo.fi/fi/uutiset/2026/11/test');
+  assert.equal(rows.length,3);
+  assert.equal(rows[0].start_time,'2027-01-02T09:00:00.000Z');
+  assert.equal(rows[0].audience_min_age,12);
+  assert.notEqual(rows[1].name.fi,rows[2].name.fi);
 });

@@ -6,7 +6,7 @@ const localText = field => normalized(field?.fi || field?.en);
 function cardKeys(row) {
   const title = localText(row.title);
   const venue = localText(row.venue);
-  const address = localText(row.address);
+  const address = localText(row.address).replace(/,\s*\d{5}\s+[^,]+$/, '');
   const description = localText(row.description);
   const keys = [row.id];
   if (!title) return keys;
@@ -40,6 +40,7 @@ export function occurrences(activities, preferences, preferredDate, today) {
       const keys = cardKeys(row);
       const existing = keys.map(key=>cards.get(key)).find(Boolean);
       if (!existing) result.push(row);
+      else if (!existing.image && row.image) existing.image=row.image;
       for (const key of keys) cards.set(key, existing || row);
       for (const set of preferences) {
         if (date === legacyDay && set.delete(activity.id)) set.add(id);
@@ -65,4 +66,34 @@ export function usualHours(activity) {
     }
   }
   return ranges.size === 1 ? [...ranges][0] : '';
+}
+
+// Group only equivalent sessions. Keep each session's links and calendar identity.
+export function groupSessions(rows, preferences=[]) {
+  const groups=new Map();
+  for (const row of rows) {
+    const venue=localText(row.venue) || localText(row.address);
+    const key=row.multiDay || row.visit || !venue ? row.id : JSON.stringify([
+      row.date,row.city,venue,localText(row.address),localText(row.title),row.source,
+      row.ages,row.price,row.registrationUrl,row.languages,row.conditions,row.environment
+    ]);
+    if (!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(row);
+  }
+  return [...groups.values()].map(sessions=>{
+    if (sessions.length===1) return sessions[0];
+    sessions.sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+    const first=sessions[0];
+    for (const set of preferences) {
+      for (const row of sessions.slice(1)) if (set.delete(row.id)) set.add(first.id);
+    }
+    return {...first,sessions,image:sessions.find(s=>s.image)?.image || null};
+  });
+}
+
+export function selectSessions(group,accept) {
+  if (!group.sessions) return accept(group) ? group : null;
+  const sessions=group.sessions.filter(accept);
+  if (!sessions.length) return null;
+  return {...sessions[0],id:group.id,image:group.image,sessions};
 }

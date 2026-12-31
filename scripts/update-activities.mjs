@@ -1,6 +1,6 @@
 import { occurrences } from './occurrences.mjs';
 import { enrichHours } from './opening-hours.mjs';
-import { extraFeeds } from './sources.mjs';
+import { extraFeeds, refreshMuseumPhotos } from './sources.mjs';
 import { details, parseAge } from './details.mjs';
 import translations from './titles.json' with { type: 'json' };
 import { convert } from 'html-to-text';
@@ -64,7 +64,7 @@ export function scoreActivity(activity) {
   return { value: reasons.reduce((total, reason) => total + reason.points, 0), reasons };
 }
 export function normalize(event, feed, week, checkedAt) {
-  if (!event.start_time || event.deleted || event.event_status !== 'EventScheduled' || event.super_event_type || event.sub_events?.length) return null;
+  if (!event.start_time || event.deleted || !['EventScheduled','EventRescheduled'].includes(event.event_status) || event.super_event_type || event.sub_events?.length) return null;
   if (!Number.isFinite(Date.parse(event.start_time)) || (event.end_time && !(Date.parse(event.end_time)>Date.parse(event.start_time)))) return null;
   const firstDay = localDate(event.start_time);
   const date = firstDay < week.start && event.end_time && localDate(Date.parse(event.end_time)-1) >= week.start ? week.start : firstDay;
@@ -92,7 +92,10 @@ export function normalize(event, feed, week, checkedAt) {
   const maximum = event.audience_max_age == null ? (ageFromSource ? null : high ?? (babyOnly ? 1 : null)) : Number(event.audience_max_age);
   if (minimum !== null && maximum !== null && minimum > maximum) return null;
   if ((minimum !== null && minimum >= 16) || (maximum !== null && maximum < 0)) return null;
-  const family = event.family || /alle (?:1[0-8]|[1-9])[- ]?v.{0,16}(?:ilmais|maksut|vapaa pääsy)/i.test(text) || /(kaikenikäis|kaiken ikäis|kaikentasoisille ja -ikäisille|all ages|alla åldrar|barnfamil|pelipäiv|koululaisille|perhe|family|families|laps|children|kids|leikki|playground|taapero|toddler|vauva|vauvo|baby|babies|satutuokio|story.?time)/i.test(text);
+  const openMuseum = /museo|museum/i.test(titleText+' '+Object.values(place.name || {}).join(' ')) &&
+    /avoinna|avoimet ovet|avoin päivä|open day|open house|öppet hus/i.test(text);
+  const publicGarden = /talvipuutarha|winter garden/i.test(titleText) && /aukioloajat|opening hours/i.test(text);
+  const family = publicGarden || openMuseum || event.no_age_limit === true || event.family || /alle (?:1[0-8]|[1-9])[- ]?v.{0,16}(?:ilmais|maksut|vapaa pääsy)/i.test(text) || /(kaikenikäis|kaiken ikäis|ikärajaton|för alla åldrar|suitable for everyone|kaikentasoisille ja -ikäisille|all ages|alla åldrar|barnfamil|pelipäiv|koululaisille|perhe|family|families|laps|children|kids|leikki|playground|taapero|toddler|vauva|vauvo|baby|babies|satutuokio|story.?time)/i.test(text);
   if (!family && minimum === null && maximum === null) return null;
   const info = details(text,titleText,Object.values(place.name || {}).join(' '));
   if (feed.id==='heureka' && !info.tags.includes('science')) info.tags=['science',...info.tags.filter(k=>k!=='other')];
@@ -106,7 +109,7 @@ export function normalize(event, feed, week, checkedAt) {
   if (!dates.length) return null;
   const sourceUrl = feed.id === 'espoo' ? `https://www.espoo.fi/en/events/${event.id}` : `https://tapahtumat.hel.fi/en/events/${event.id}`;
   const images = event.images || [];
-  const image = images.find(item => safeUrl(item.url) && item.photographer_name && ['event_only', 'cc_by'].includes(item.license));
+  const image = images.find(item => safeUrl(item?.url));
   const activity = {
     id: event.id, city, date, start: event.start_time, end: event.end_time,
     title, translatedTitle, description, category, ...info, dates, longEvent,
@@ -120,7 +123,7 @@ export function normalize(event, feed, week, checkedAt) {
     infoUrls: Object.fromEntries(Object.entries(event.info_url || {}).map(([language, url]) => [language, safeUrl(url)]).filter(([, url]) => url)),
     sourceUrls: safeUrl(event.official) ? {fi:safeUrl(event.official),en:safeUrl(event.official)} : { en: sourceUrl, fi: sourceUrl.replace('/en/', '/fi/') },
     source: feed.name, checkedAt,
-    image: image ? { url: image.url, credit: `${image.photographer_name} / ${feed.name}`, license: image.license } : null
+    image: image ? { url: safeUrl(image.url), credit: [image.photographer_name?.trim(), feed.name].filter(Boolean).join(" / "), license: image.license || null } : null
   };
   if (/ei vaadi (?:ennakko)?ilmoittautumista|registration is not required/i.test(text)) activity.dropIn=true;
   if (!activity.dropIn && /ilmoittaudu|ilmoittautuminen vaaditaan|registration required|ennakkoilmoittautuminen pakollinen/.test(text)) activity.conditions.push('required');
@@ -154,7 +157,7 @@ export function deduplicate(events) {
     const old = found.get(key);
     if (!old || (old.stale && !event.stale)) { found.set(key,event); continue; }
     if (event.stale) continue;
-    const merged = {...old, alsoListedBy:[...new Set([...(old.alsoListedBy || []),event.source])].filter(name=>name!==old.source), registrationUrl:old.registrationUrl || event.registrationUrl,
+    const merged = {...old, image:old.image || event.image || null, alsoListedBy:[...new Set([...(old.alsoListedBy || []),event.source])].filter(name=>name!==old.source), registrationUrl:old.registrationUrl || event.registrationUrl,
       price:old.price.status==='unknown' ? event.price : old.price,
       ages:old.ages.confirmed ? old.ages : event.ages,
       tags:[...new Set([...(old.tags || [old.category]),...(event.tags || [event.category])])],
@@ -223,6 +226,8 @@ export async function update(now = new Date()) {
   const payload = { schemaVersion: 3, generatedAt: checkedAt, week, sources, activities: deduplicate(activities) };
   const rows=payload.activities;
   await enrichHours(rows,week);
+  try { await refreshMuseumPhotos(rows); }
+  catch (error) { console.warn('Museum images unavailable:',error.message); }
   const count=fn=>rows.filter(fn).length;
   const byCity=Object.fromEntries(cities.map(city=>[city,count(x=>x.city===city)]));
   const warnings=cities.filter(city=>!byCity[city]).map(city=>'No listings in '+city);
