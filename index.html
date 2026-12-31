@@ -211,8 +211,7 @@
     .card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
     .time { font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; }
     .time.uncertain { font-size:12px; font-weight:400; color:var(--muted); white-space:nowrap; }
-    .session-times { display:flex; flex-wrap:wrap; gap:5px; margin:6px 0; }
-    .session-times button { padding:4px 8px; height:auto; font-size:14px; }
+    .session-times { margin:2px 0 0; color:var(--muted); font-size:13px; line-height:1.45; font-variant-numeric:tabular-nums; }
     .time small { font-weight:500; color:var(--muted); font-size:12px; margin-left:4px; }
     .stars { position:relative; display:inline-block; font-size:16px; line-height:1; letter-spacing:1px; color:var(--star-off); white-space:nowrap; }
     .stars span { position:absolute; inset:0 auto 0 0; overflow:hidden; color:var(--star); }
@@ -469,7 +468,7 @@
         morningHours:'Starts or open before 12:00', afternoonHours:'Starts or open 12:00–17:00', eveningHours:'Starts or open from 17:00',
         ages:'Ages', allAge:'All ages', unspecifiedAge:'Age not given', outdated:'Outdated', photo:'Photo', finnishText:'Original title',
         moreInfo:'Event details', language:'Event language', notGiven:'Not specified',
-        addToCalendar:'Add to calendar',
+        addToCalendar:'Add to calendar', otherTimes:'Other start times',
         rating:'Recommendation', starsOf:'{n} out of 5 stars', whyRating:'Why this rating?',
         ratingNote:'A rule-based suggestion, not a review or guarantee. Points out of 100 become stars (20 points = 1 star). Play and movement weigh most; missing details earn nothing.',
         freeSource:'Free of charge', pricedOffer:'Price stated up front', knownAge:'Age guidance provided', duration:'30-120 minute session', dropIn:'No advance registration needed', knownVenue:'Named venue',
@@ -517,7 +516,7 @@
         morningHours:'Alkaa tai avoinna ennen klo 12', afternoonHours:'Alkaa tai avoinna klo 12–17', eveningHours:'Alkaa tai avoinna klo 17 tai myöhemmin',
         ages:'Ikä', allAge:'Ei ikärajaa', unspecifiedAge:'Ikää ei ilmoitettu', outdated:'Vanhentunut', photo:'Kuva', finnishText:'Alkuperäinen nimi',
         moreInfo:'Tapahtuman tiedot', language:'Tapahtuman kieli', notGiven:'Ei ilmoitettu',
-        addToCalendar:'Lisää kalenteriin',
+        addToCalendar:'Lisää kalenteriin', otherTimes:'Muut alkamisajat',
         rating:'Suositus', starsOf:'{n} / 5 tähteä', whyRating:'Mistä arvio tulee?',
         ratingNote:'Sääntöpohjainen ehdotus, ei asiakasarvio tai takuu. 100 pisteestä lasketaan tähdet (20 pistettä = 1 tähti). Leikki ja liikkuminen painottuvat; puuttuvista tiedoista ei saa pisteitä.',
         freeSource:'Maksuton', pricedOffer:'Hinta ilmoitettu etukäteen', knownAge:'Ikätiedot ilmoitettu', duration:'30-120 minuutin tapahtuma', dropIn:'Ennakkoilmoittautumista ei tarvita', knownVenue:'Tapahtumapaikka ilmoitettu',
@@ -884,17 +883,14 @@
         : pr.status === 'paid' ? `<span class="tag paid" title="${escape(priceText)}">${escape(pr.note === 'admission' ? t('admission') : priceText.length && priceText.length <= 28 ? priceText : t('paid'))}</span>`
         : `<span class="tag caution">${escape(t('priceUnknown'))}</span>`;
       const url = a.sourceUrls[language] || a.sourceUrls.fi || a.sourceUrls.en;
-      const sessionTimes = a.sessions?.map(session => {
-        const time = hm(session.start) + (session.end ? ' – ' + hm(session.end) : '');
-        const href = session.sourceUrls[language] || session.sourceUrls.fi || session.sourceUrls.en;
-        const label = escape(t('addToCalendar') + ' ' + time);
-        return `<span>${href && href !== url ? link(href,time) : escape(time)} <button type="button" class="add-calendar" data-calendar-event="${escape(session.id)}" aria-label="${label}" title="${label}">＋</button></span>`;
-      }).join('');
+      const otherTimes = a.sessions?.slice(1).map(session => hm(session.start)).join(' · ');
+      const calendarId = a.sessions?.[0].id ?? a.id;
       const isSaved = bookmarks.has(a.id), isDisliked = dislikes.has(a.id);
       const extra = a.registrationUrl ? link(a.registrationUrl, t('register')) : pr.url ? link(pr.url, t('tickets')) : '';
       return `<article class="card ${pr.status === 'free' ? 'free' : pr.status === 'paid' ? 'paid' : ''}${isSaved ? ' saved' : ''}${isDisliked ? ' disliked' : ''}"${url ? ` data-url="${escape(url)}"` : ''}>${photo}<div class="card-body">
-        <div class="card-top"><span class="time${a.multiDay ? ' uncertain' : ''}">${sessionTimes ? `<span class="session-times">${sessionTimes}</span>` : a.multiDay ? escape(hours ? '≈ '+hours : t('ongoing')) : (a.visit?.kind==='usual' ? '≈ ' : '')+escape(hm(a.start))}${!sessionTimes && !a.multiDay && sameDayEnd ? ` – ${escape(hm(a.end))}` : ''}${duration ? `<small>${escape(duration)}</small>` : ''}</span><span class="card-actions">${stars(a.score.value)}<button type="button" class="dislike" data-dislike="${escape(a.id)}" aria-pressed="${isDisliked}" aria-label="${escape(t(isDisliked ? 'undislike' : 'dislike'))}" title="${escape(t(isDisliked ? 'undislike' : 'dislike'))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V3H7.5a2 2 0 0 0-2 1.6l-1.4 7A2 2 0 0 0 6 14h4.5l-1 4.4A2 2 0 0 0 11.4 21L17 14z"/><path d="M17 3h3v11h-3"/></svg></button><button type="button" class="save" data-save="${escape(a.id)}" aria-pressed="${isSaved}" aria-label="${escape(t(isSaved ? 'unsave' : 'save'))}" title="${escape(t(isSaved ? 'unsave' : 'save'))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></span></div>
-        <div class="card-title"><h3 lang="${titleLang}">${url ? link(url, label) : escape(label)}</h3><button type="button" class="add-calendar" ${a.multiDay || sessionTimes ? "hidden" : ""} data-calendar-event="${escape(a.id)}" aria-label="${escape(t('addToCalendar'))}" title="${escape(t('addToCalendar'))}">${icon('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/>')}</button></div>${translated ? `<small class="orig-note">${escape(t('translated'))} · ${escape(a.title.fi)}</small>` : language !== titleLang ? `<small class="orig-note">${escape(t('finnishText'))}</small>` : ''}
+        <div class="card-top"><span class="time${a.multiDay ? ' uncertain' : ''}">${a.multiDay ? escape(hours ? '≈ '+hours : t('ongoing')) : (a.visit?.kind==='usual' ? '≈ ' : '')+escape(hm(a.start))}${!a.multiDay && sameDayEnd ? ` – ${escape(hm(a.end))}` : ''}${duration ? `<small>${escape(duration)}</small>` : ''}</span><span class="card-actions">${stars(a.score.value)}<button type="button" class="dislike" data-dislike="${escape(a.id)}" aria-pressed="${isDisliked}" aria-label="${escape(t(isDisliked ? 'undislike' : 'dislike'))}" title="${escape(t(isDisliked ? 'undislike' : 'dislike'))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V3H7.5a2 2 0 0 0-2 1.6l-1.4 7A2 2 0 0 0 6 14h4.5l-1 4.4A2 2 0 0 0 11.4 21L17 14z"/><path d="M17 3h3v11h-3"/></svg></button><button type="button" class="save" data-save="${escape(a.id)}" aria-pressed="${isSaved}" aria-label="${escape(t(isSaved ? 'unsave' : 'save'))}" title="${escape(t(isSaved ? 'unsave' : 'save'))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></span></div>
+        ${otherTimes ? `<p class="session-times">${escape(t('otherTimes'))}: ${escape(otherTimes)}</p>` : ''}
+        <div class="card-title"><h3 lang="${titleLang}">${url ? link(url, label) : escape(label)}</h3><button type="button" class="add-calendar" ${a.multiDay ? "hidden" : ""} data-calendar-event="${escape(calendarId)}" aria-label="${escape(t('addToCalendar'))}" title="${escape(t('addToCalendar'))}">${icon('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/>')}</button></div>${translated ? `<small class="orig-note">${escape(t('translated'))} · ${escape(a.title.fi)}</small>` : language !== titleLang ? `<small class="orig-note">${escape(t('finnishText'))}</small>` : ''}
         <p class="venue">${escape(text(a.venue))}</p>${address ? `<p class="address">${escape(address)} <button type="button" class="copy-address" data-copy-address="${escape(address)}" aria-label="${escape(t('copyAddress'))}" title="${escape(t('copyAddress'))}">
           ${icon('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>', ' data-copy-icon="idle"')}
           ${icon('<path d="m5 12 4 4L19 6"/>', ' data-copy-icon="copied"')}

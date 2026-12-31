@@ -1,3 +1,6 @@
+// Venue address published at https://www.heureka.fi/pages/tapahtumakalenteri
+export const heurekaAddress = 'Tiedepuisto 1, 01300 Vantaa';
+
 const localDay = new Intl.DateTimeFormat('sv-SE', { timeZone:'Europe/Helsinki' });
 
 const normalized = value => (value || '').normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim();
@@ -36,6 +39,10 @@ export function occurrences(activities, preferences, preferredDate, today) {
       const id = JSON.stringify([activity.id, date]);
       const visit = activity.openingHours?.[date];
       const row = {...activity, date, id, sourceId:activity.id, multiDay:untimed && !visit};
+      // Snapshots collected before the feed supplied an address are still in use.
+      if (row.source==='Heureka' && row.city==='vantaa' && !localText(row.address)) {
+        row.address={fi:heurekaAddress};
+      }
       if (visit) Object.assign(row,{visit,start:visit.start,end:visit.end});
       const keys = cardKeys(row);
       const existing = keys.map(key=>cards.get(key)).find(Boolean);

@@ -1,4 +1,4 @@
-import { usualHours } from './occurrences.mjs';
+import { heurekaAddress, usualHours } from './occurrences.mjs';
 import { convert } from 'html-to-text';
 
 const clean = html => convert(html, { wordwrap:false, selectors:[{selector:'a',options:{ignoreHref:true}}] }).replace(/\s+/g,' ').trim();
@@ -144,7 +144,7 @@ export function heurekaEvents(html,week,base='https://www.heureka.fi/') {
         if (!match) continue;
         const start=helsinkiTime(date+' '+pad(match[1])+':'+match[2]+':00');
         const end=new Date(Date.parse(start)+event.kesto*60000).toISOString();
-        const row=session('vantaa','Heureka','',url.href,event.nimi,event.kategoria,start,end);
+        const row=session('vantaa','Heureka',heurekaAddress,url.href,event.nimi,event.kategoria,start,end);
         row.family=true;
         withImage(row,event.kuva);
         row.id+=':'+event.nimi;

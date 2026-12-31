@@ -79,6 +79,7 @@ test('same-day shows share one card and each session retains its time and calend
   assert.equal(filtered.start,later.start);
   assert.equal(filtered.sessions[0].id,rows[0].id);
   assert.equal(filtered.id,groups[0].id);
+  assert.notEqual(filtered.sessions[0].id,filtered.id);
   assert.equal(selectSessions(groups[0],()=>false),null);
   for(const change of [{venue:{fi:'Other'}},{ages:{min:12}},{registrationUrl:'https://example.org/signup'}]) {
     assert.equal(groupSessions([rows[0],{...rows[1],...change}]).length,2);
@@ -91,4 +92,12 @@ test('same museum and street with postal suffix retain the official photo',()=>{
   const rows=occurrences([first,second],[],null,dates[0]);
   assert.equal(rows.length,2);
   assert.ok(rows.every(x=>x.image===second.image));
+});
+
+test('Heureka cards from older snapshots have a copyable venue address',()=>{
+  const show={...exhibition,source:'Heureka',city:'vantaa',venue:{fi:'Heureka'},address:{}};
+  const [row]=occurrences([show],[],null,dates[0]);
+  assert.equal(row.address.fi,'Tiedepuisto 1, 01300 Vantaa');
+  const [updated]=occurrences([{...show,address:{fi:'Published address'}}],[],null,dates[0]);
+  assert.equal(updated.address.fi,'Published address');
 });
